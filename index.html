@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Parecita Mates · Catálogo</title>
+<meta name="claude:search" content="Catálogo web de mates, bombillas, termos, accesorios y yerbas, con secciones para ir rápido, foto y precio de cada producto, aviso de sin stock, carrito y consulta por WhatsApp. Fondo crema y marrón.">
+<meta name="description" content="Mates, bombillas, termos y accesorios en Mendoza. Grabados con tu nombre o logo.">
+<meta name="theme-color" content="#2b201b">
+<meta property="og:title" content="La Parecita Mates · Catálogo">
+<meta property="og:description" content="Mates, bombillas, termos y accesorios en Mendoza. Grabados con tu nombre o logo.">
+<meta property="og:image" content="https://laparecitamates.github.io/fotos/compartir.jpg">
+<meta property="og:url" content="https://laparecitamates.github.io/">
+<meta property="og:type" content="website">
+<link rel="icon" href="icono.png">
+<link rel="preload" href="fuentes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="marca">
+  <img src="fotos/isotipo.png" alt="" width="96" height="41">
+  <span>La Parecita Mates</span>
+  <a href="#contacto">Contacto</a>
+</header>
+
+<section class="portada">
+  <img src="fotos/portada.jpg" alt="Mate camionero de algarrobo frente a un lago de montaña">
+  <div>
+    <h1>La pared que nos une</h1>
+    <p>Mates, termos y accesorios en Mendoza. Los grabamos con tu nombre o tu logo.</p>
+  </div>
+</section>
+
+<nav id="secciones" aria-label="Secciones del catálogo"></nav>
+
+<main>
+  <div id="catalogo"></div>
+
+  <section class="bloque grabado" id="grabado">
+    <div class="fotos">
+      <img src="fotos/grabado-1.jpg" alt="Virola de un mate grabada con River Plate" loading="lazy">
+      <img src="fotos/grabado-2.jpg" alt="Virola de un mate grabada con el nombre Miriam" loading="lazy">
+    </div>
+    <div class="texto">
+      <h2>Grabado</h2>
+      <p>Grabamos nombres, frases o logos. Pedilo con tiempo y consultanos la demora.</p>
+      <p class="precio" id="precio-grabado"></p>
+      <a class="boton" data-wa="¡Hola! Vi el catálogo y quiero un mate grabado.">Quiero uno grabado</a>
+    </div>
+  </section>
+</main>
+
+<section class="banda" id="empresas">
+  <div class="bloque">
+    <div class="fotos">
+      <img src="fotos/empresa-1.jpg" alt="Mate grabado con el logo de una empresa" loading="lazy">
+      <img src="fotos/empresa-2.jpg" alt="Mate negro con el logo de una empresa" loading="lazy">
+    </div>
+    <div class="texto">
+      <h2>Regalos para empresas</h2>
+      <dl>
+        <div><dt>Contanos la idea</dt><dd>Cuántos regalos necesitás, para qué fecha y con qué presupuesto.</dd></div>
+        <div><dt>Elegimos y grabamos</dt><dd>Te proponemos opciones y les sumamos tu logo.</dd></div>
+        <div><dt>Coordinamos la entrega</dt><dd>Entregamos en Mendoza.</dd></div>
+      </dl>
+      <a class="boton claro" data-wa="¡Hola! Vi el catálogo y quiero un presupuesto de regalos para mi empresa.">Pedir presupuesto</a>
+    </div>
+  </div>
+</section>
+
+<footer class="bloque" id="contacto">
+  <img class="logo" src="fotos/logo.png" alt="La Parecita Mates, la pared que nos une" width="240" height="155" loading="lazy">
+  <div>
+    <h2>Pagos y entregas</h2>
+    <p>Efectivo, transferencia o tarjeta. Con débito o crédito hay un recargo del 20%.</p>
+    <p>Entregamos en Mendoza. También podés venir al showroom con cita previa.</p>
+  </div>
+  <div>
+    <h2>¿Te gustó alguno?</h2>
+    <p><a data-wa="¡Hola! Vi el catálogo y quiero hacer una consulta.">WhatsApp 261 300-5553</a></p>
+    <p><a href="https://www.instagram.com/laparecitamates/" target="_blank" rel="noopener">Instagram @laparecitamates</a></p>
+  </div>
+  <p class="aviso" id="aviso" hidden></p>
+</footer>
+
+<button id="abrir-carrito" class="barra" hidden></button>
+
+<dialog id="carrito" aria-labelledby="titulo-carrito">
+  <div class="hoja">
+    <div class="cabeza"><h2 id="titulo-carrito">Tu carrito</h2><button id="cerrar" class="redondo" aria-label="Cerrar el carrito">×</button></div>
+    <p id="nota-carrito" class="nota" role="status" hidden></p>
+    <ul id="lineas"></ul>
+    <div class="pie"><p class="total"><span>Total</span><b id="total"></b></p>
+    <a class="boton" id="enviar">Preguntar por WhatsApp</a></div>
+  </div>
+</dialog>
+<div id="anuncio" class="solo-lector" role="status"></div>
+
+<script src="datos.js"></script>
+<script src="catalogo.js"></script>
+</body>
+</html>
