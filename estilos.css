@@ -8,7 +8,7 @@
   color-scheme: light;
 }
 @media (min-width: 760px) { :root { --margen: 40px; --calle: 24px; } }
-@media (min-width: 1200px) { :root { --margen: 80px; } }
+@media (min-width: 1200px) { :root { --margen: max(80px, calc((100vw - 1280px) / 2)); } }
 
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
@@ -40,7 +40,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 #secciones a { flex: none; display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 24px; background: #e0d2b9; color: var(--tostado); text-decoration: none; font-weight: 500; }
 #secciones a[aria-current] { background: var(--tostado); color: var(--crema); }
 
-.bloque { max-width: 1440px; margin: 0 auto; padding: 0 var(--margen); scroll-margin-top: 97px; }
+.bloque { padding: 0 var(--margen); scroll-margin-top: 97px; }
 main { padding: var(--g) 0 calc(var(--g) * 3); }
 #catalogo { display: grid; gap: calc(var(--g) * 2); }
 #catalogo .bloque { width: 100%; }
