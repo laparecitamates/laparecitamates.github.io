@@ -27,7 +27,8 @@
   <img src="fotos/portada.jpg" alt="Mate camionero de algarrobo frente a un lago de montaña">
   <div>
     <h1>La pared que nos une</h1>
-    <p>Mates, termos y accesorios en Mendoza. Los grabamos con tu nombre o tu logo.</p>
+    <p>Mates, termos y accesorios en Mendoza. Si querés, grabamos el tuyo con un nombre, una frase o un logo.</p>
+    <a href="#grabado">Ver mates grabados</a>
   </div>
 </section>
 
@@ -35,6 +36,16 @@
 
 <main>
   <div id="catalogo"></div>
+  <template id="historia">
+    <section class="historia">
+      <img src="fotos/isotipo-grande.png" alt="" loading="lazy">
+      <div>
+        <h2>¿Por qué La Parecita?</h2>
+        <p>Por la parecita de yerba: esa montañita que queda de un lado cuando armás bien el mate y que hay que cuidar para que no se lave.</p>
+        <p>Es la única pared que conocemos que junta gente en vez de separarla.</p>
+      </div>
+    </section>
+  </template>
 
   <section class="bloque grabado" id="grabado">
     <div class="fotos">
@@ -42,10 +53,10 @@
       <img src="fotos/grabado-2.jpg" alt="Virola de un mate grabada con el nombre Miriam" loading="lazy">
     </div>
     <div class="texto">
-      <h2>Grabado</h2>
-      <p>Grabamos nombres, frases o logos. Pedilo con tiempo y consultanos la demora.</p>
+      <h2>Ponele nombre a tu mate</h2>
+      <p>El tuyo, el de tu vieja o el del club. Grabamos nombres, frases o logos. Pedilo con tiempo y consultanos la demora.</p>
       <p class="precio" id="precio-grabado"></p>
-      <a class="boton" data-wa="¡Hola! Vi el catálogo y quiero un mate grabado.">Quiero uno grabado</a>
+      <a class="boton" href="#mates">Elegir un mate para grabar</a>
     </div>
   </section>
 </main>
@@ -63,7 +74,7 @@
         <div><dt>Elegimos y grabamos</dt><dd>Te proponemos opciones y les sumamos tu logo.</dd></div>
         <div><dt>Coordinamos la entrega</dt><dd>Entregamos en Mendoza.</dd></div>
       </dl>
-      <a class="boton claro" data-wa="¡Hola! Vi el catálogo y quiero un presupuesto de regalos para mi empresa.">Pedir presupuesto</a>
+      <a class="boton claro" data-wa="¡Hola! Vi el catálogo y quiero hacer regalos para mi empresa. ¿Me pasan un presupuesto?">Pedir presupuesto</a>
     </div>
   </div>
 </section>
@@ -77,7 +88,7 @@
   </div>
   <div>
     <h2>¿Te gustó alguno?</h2>
-    <p><a data-wa="¡Hola! Vi el catálogo y quiero hacer una consulta.">WhatsApp 261 300-5553</a></p>
+    <p><a data-wa="¡Hola! Vi el catálogo y tengo una consulta.">WhatsApp 261 300-5553</a></p>
     <p><a href="https://www.instagram.com/laparecitamates/" target="_blank" rel="noopener">Instagram @laparecitamates</a></p>
   </div>
   <p class="aviso" id="aviso" hidden></p>
@@ -85,13 +96,33 @@
 
 <button id="abrir-carrito" class="barra" hidden></button>
 
+<dialog id="ficha" aria-labelledby="ficha-nombre">
+  <form class="hoja" id="ficha-form" novalidate>
+    <button type="button" class="redondo cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <div id="ficha-foto"></div>
+    <div class="ficha-datos">
+      <h2 id="ficha-nombre"></h2>
+      <p id="ficha-detalle"></p>
+      <b class="precio" id="ficha-precio"></b>
+      <fieldset id="ficha-opcion"></fieldset>
+      <div id="ficha-grabado">
+        <label class="tilde"><input type="checkbox" id="quiere-grabado"><span id="texto-grabado"></span></label>
+        <label id="que-grabar">¿Qué le grabamos?<input type="text" id="frase" maxlength="60" autocomplete="off" placeholder="Un nombre o una frase"><small>Si es un logo, mandalo después por WhatsApp</small></label>
+      </div>
+      <div class="contador"><span>Cantidad</span><button type="button" class="redondo" id="menos" aria-label="Uno menos">−</button><b id="cantidad" aria-live="polite">1</b><button type="button" class="redondo" id="mas" aria-label="Uno más">+</button></div>
+    </div>
+    <div class="pie"><button class="boton" id="guardar"></button><a class="boton borde" id="preguntar" target="_blank" rel="noopener">Preguntar por este</a></div>
+  </form>
+</dialog>
+
 <dialog id="carrito" aria-labelledby="titulo-carrito">
   <div class="hoja">
-    <div class="cabeza"><h2 id="titulo-carrito">Tu carrito</h2><button id="cerrar" class="redondo" aria-label="Cerrar el carrito">×</button></div>
+    <div class="cabeza"><h2 id="titulo-carrito">Tu carrito</h2><button class="redondo" data-cerrar aria-label="Cerrar el carrito">×</button></div>
     <p id="nota-carrito" class="nota" role="status" hidden></p>
     <ul id="lineas"></ul>
-    <div class="pie"><p class="total"><span>Total</span><b id="total"></b></p>
-    <a class="boton" id="enviar">Preguntar por WhatsApp</a></div>
+    <div class="vacio" id="vacio"><img src="fotos/isotipo.png" alt=""><p>Todavía no hay nada por acá. Dale, elegí un mate.</p><button class="boton borde" data-cerrar>Volver al catálogo</button></div>
+    <div class="pie" id="pie-carrito"><p class="total"><span id="total-texto">Total</span><b id="total"></b></p>
+    <a class="boton" id="enviar" target="_blank" rel="noopener"></a></div>
   </div>
 </dialog>
 <div id="anuncio" class="solo-lector" role="status"></div>

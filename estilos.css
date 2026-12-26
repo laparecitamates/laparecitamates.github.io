@@ -12,7 +12,7 @@
 
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 0; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--crema); color: var(--tostado); font: 17px/24px 'DM Sans', system-ui, sans-serif; }
 body.con-barra { padding-bottom: 88px; }
 h1, h2, h3, .precio { font-family: Fraunces, Georgia, serif; font-weight: 700; margin: 0; }
@@ -31,7 +31,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .marca a { display: flex; align-items: center; min-height: 48px; }
 
 .portada { background: var(--tostado); color: var(--crema); display: grid; }
-.portada img { width: 100%; height: 208px; object-fit: cover; object-position: 50% 62%; }
+.portada img { width: 100%; height: 176px; object-fit: cover; object-position: 50% 62%; }
 .portada div { padding: var(--g) var(--margen); display: grid; gap: 16px; align-content: center; }
 .portada p { max-width: 36ch; }
 
@@ -48,7 +48,6 @@ main { padding: var(--g) 0 calc(var(--g) * 3); }
 
 .grilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--calle); }
 .producto { display: flex; flex-direction: column; background: var(--papel); border-radius: 16px; overflow: hidden; }
-.marco { position: relative; }
 .foto { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
 .sin-foto { display: grid; place-items: center; background: #e0d2b9; }
 .sin-foto img { width: 64%; }
@@ -62,7 +61,7 @@ main { padding: var(--g) 0 calc(var(--g) * 3); }
 .boton.claro { background: var(--miel); color: var(--tostado); }
 .acciones .boton { padding: 8px; font-size: 15px; }
 .agotado .foto { filter: grayscale(1); opacity: .5; }
-.agotado .precio, .agotado h3 { color: var(--suave); }
+.agotado .precio, .agotado h4 { color: var(--suave); }
 .cartel { position: absolute; left: 8px; top: 8px; padding: 4px 12px; border-radius: 16px; background: var(--tostado); color: var(--crema); font-size: 15px; font-weight: 600; }
 
 .grabado { margin-top: calc(var(--g) * 3); }
@@ -101,6 +100,64 @@ dialog::backdrop { background: #2b201bb3; }
 .pie { position: sticky; bottom: 0; background: var(--papel); padding: 16px 0 calc(16px + env(safe-area-inset-bottom)); display: grid; gap: 16px; }
 .total b { font: 700 24px/32px Fraunces, serif; }
 
+/* Portada, tipos de mate e historia */
+.portada a { display: inline-flex; align-items: center; min-height: 48px; justify-self: start; color: var(--miel); font-weight: 600; }
+.portada :focus-visible { outline-color: var(--miel); }
+#catalogo h2 { margin-bottom: 0; }
+.frase { color: var(--suave); margin-bottom: 24px; }
+h4 { margin: 0; font: 600 17px/24px Fraunces, Georgia, serif; }
+.tipo { scroll-margin-top: 97px; margin-top: 40px; }
+.tipo h3 { font-size: 24px; line-height: 32px; font-weight: 700; margin-bottom: 16px; }
+.tipos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--calle); }
+.tipos a { display: flex; flex-direction: column; color: var(--tostado); text-decoration: none; }
+.tipos img { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 16px; }
+.tipos span { padding-top: 8px; font-size: 15px; line-height: 20px; color: var(--suave); }
+.tipos b { display: block; font: 700 17px/24px Fraunces, Georgia, serif; color: var(--algarrobo); text-decoration: underline; text-underline-offset: 4px; }
+.historia { background: var(--miel); padding: calc(var(--g) * 1.5) var(--margen); display: grid; gap: 24px; align-items: center; }
+.historia img { width: 100%; max-width: 560px; }
+.historia div { display: grid; gap: 16px; }
+.historia p { max-width: 44ch; }
+
+/* Foto que se toca */
+.ver { display: block; width: 100%; padding: 0; position: relative; }
+.ver:focus-visible { outline-offset: -3px; }
+
+/* Ficha y carrito */
+dialog { max-height: 92dvh; }
+#ficha .hoja { position: relative; padding-top: 0; }
+#ficha-foto { margin: 0 -16px; }
+#ficha-foto .foto { max-height: 34dvh; }
+.cerrar { position: absolute; right: 16px; top: 16px; z-index: 1; }
+.ficha-datos { display: grid; gap: 8px; padding-top: 24px; }
+.ficha-datos h2 { font-size: 24px; line-height: 32px; }
+#ficha-detalle { color: var(--suave); }
+#ficha-detalle:empty { display: none; }
+fieldset { border: 0; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+legend { padding: 0 0 8px; font-weight: 600; }
+fieldset input { position: absolute; opacity: 0; }
+fieldset span { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 24px; box-shadow: inset 0 0 0 1px var(--linea); cursor: pointer; }
+fieldset input:checked + span { background: var(--tostado); color: var(--crema); }
+fieldset input:focus-visible + span { outline: 3px solid var(--algarrobo); outline-offset: 2px; }
+#ficha-grabado { background: var(--crema); border-radius: 12px; padding: 8px 16px; margin-top: 8px; }
+.tilde { display: flex; align-items: center; gap: 16px; min-height: 48px; font-weight: 600; cursor: pointer; }
+.tilde input { width: 24px; height: 24px; margin: 0; accent-color: var(--algarrobo); }
+#que-grabar { display: grid; gap: 8px; padding-bottom: 8px; }
+#que-grabar input { font: inherit; color: inherit; width: 100%; min-height: 48px; padding: 8px 16px; border: 1px solid #a08a72; border-radius: 12px; background: #fff; }
+#que-grabar small { font-size: 15px; line-height: 20px; color: var(--suave); }
+.ficha-datos .contador { margin-top: 8px; }
+.ficha-datos .contador span { font-size: 17px; font-weight: 600; color: inherit; }
+#ficha .redondo:disabled { opacity: .4; cursor: default; }
+#ficha .pie { gap: 8px; display: grid; grid-template-columns: 1fr auto; }
+.no-hay .pie #preguntar { grid-column: 1 / -1; }
+.grabable { color: var(--algarrobo); font-weight: 600; }
+.no-hay .contador, .no-hay #guardar { display: none; }
+.elegido { color: var(--suave); overflow-wrap: anywhere; }
+.enlaces { flex: 1; display: flex; gap: 16px; }
+.enlace { min-height: 48px; padding: 0; color: var(--algarrobo); text-decoration: underline; text-underline-offset: 4px; }
+.vacio { display: grid; justify-items: center; gap: 16px; padding: 24px 0; text-align: center; }
+.vacio img { width: 200px; }
+#pie-carrito .total span { max-width: 20ch; }
+
 @media (min-width: 760px) {
   .portada { grid-template-columns: 1fr 1fr; }
   .portada img { height: 400px; order: 2; }
@@ -110,7 +167,14 @@ dialog::backdrop { background: #2b201bb3; }
   .grabado, .banda .bloque { grid-template-columns: 1fr 1fr; gap: calc(var(--g) * 2); }
   .banda { padding: calc(var(--g) * 3) 0; }
   .datos p, .acciones .boton { font-size: 16px; }
-  h3 { font-size: 20px; }
+  h4 { font-size: 20px; }
+  .tipos { grid-template-columns: repeat(4, 1fr); }
+  .historia { grid-template-columns: 1fr 1fr; gap: calc(var(--g) * 2); padding-block: calc(var(--g) * 2); }
+  #ficha { max-width: 880px; }
+  #ficha .hoja { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; padding: 0 32px 0 0; }
+  #ficha-foto { margin: 0; grid-row: 1 / 3; }
+  #ficha-foto .foto { height: 100%; max-height: none; min-height: 480px; aspect-ratio: auto; }
+  .ficha-datos { padding-top: 32px; padding-right: 48px; }
   footer.bloque { grid-template-columns: repeat(3, 1fr); }
   .aviso { grid-column: 1 / -1; }
   dialog { margin: auto; border-radius: 24px; }
@@ -123,6 +187,6 @@ dialog::backdrop { background: #2b201bb3; }
 /* En el celular, el último producto que queda solo ocupa las dos columnas. */
 @media (max-width: 759px) {
   .producto:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template: 1fr auto / calc(50% - var(--calle) / 2) 1fr; }
-  .producto:last-child:nth-child(odd) .marco { grid-row: 1 / 3; }
+  .producto:last-child:nth-child(odd) .ver { grid-row: 1 / 3; }
   .producto:last-child:nth-child(odd) .foto { height: 100%; aspect-ratio: auto; }
 }
