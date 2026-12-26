@@ -31,7 +31,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .marca a { display: flex; align-items: center; min-height: 48px; }
 
 .portada { background: var(--tostado); color: var(--crema); display: grid; }
-.portada img { width: 100%; height: 176px; object-fit: cover; object-position: 50% 62%; }
+.portada img { width: 100%; height: 320px; object-fit: cover; object-position: 50% 40%; }
 .portada div { padding: var(--g) var(--margen); display: grid; gap: 16px; align-content: center; }
 .portada p { max-width: 36ch; }
 
@@ -101,7 +101,8 @@ dialog::backdrop { background: #2b201bb3; }
 .total b { font: 700 24px/32px Fraunces, serif; }
 
 /* Portada, tipos de mate e historia */
-.portada a { display: inline-flex; align-items: center; min-height: 48px; justify-self: start; color: var(--miel); font-weight: 600; }
+.portada h1 { font-size: clamp(40px, 11vw, 80px); line-height: 1.04; letter-spacing: -.02em; }
+.portada .boton { justify-self: start; padding-inline: 24px; }
 .portada :focus-visible { outline-color: var(--miel); }
 #catalogo h2 { margin-bottom: 0; }
 .frase { color: var(--suave); margin-bottom: 24px; }
@@ -161,7 +162,7 @@ fieldset input:focus-visible + span { outline: 3px solid var(--algarrobo); outli
 
 @media (min-width: 760px) {
   .portada { grid-template-columns: 1fr 1fr; }
-  .portada img { height: 400px; order: 2; }
+  .portada img { height: 600px; order: 2; }
   h1 { font-size: 56px; line-height: 64px; }
   h2 { font-size: 40px; line-height: 48px; }
   .grilla { grid-template-columns: repeat(3, 1fr); }
