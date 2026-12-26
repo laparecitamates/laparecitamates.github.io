@@ -49,7 +49,7 @@ function armar(filas) {
 
 const buscar = (id) => productos.find((p) => p.id === id);
 const esMate = (p) => p.seccion === 'mates';
-const tieneOpciones = (p) => esMate(p) || Boolean(p.opcion);
+const tieneOpciones = (p) => Boolean(p.grabable) || Boolean(p.opcion);
 const enCarrito = (id) => carrito.reduce((t, l) => t + (l.id === id ? l.cantidad : 0), 0);
 
 // ---------- Mensajes de WhatsApp ----------
@@ -106,7 +106,7 @@ function tarjeta(p) {
   if (!p.hay) ver.append(crear('span', { className: 'cartel' }, 'Sin stock'));
   const datos = crear('div', { className: 'datos' }, crear('h4', {}, p.nombre));
   if (p.detalle) datos.append(crear('p', {}, p.detalle));
-  if (esMate(p) && p.hay) datos.append(crear('p', { className: 'grabable' }, 'Se puede grabar'));
+  if (p.grabable && p.hay) datos.append(crear('p', { className: 'grabable' }, 'Se puede grabar'));
   datos.append(crear('b', { className: 'precio' }, p.precio ? pesos(p.precio) : 'Consultanos'));
 
   const acciones = crear('div', { className: 'acciones' });
@@ -185,7 +185,7 @@ function abrirFicha(id, linea = -1) {
       return crear('label', {}, i, crear('span', {}, v || 'Me da igual'));
     }));
   }
-  $('ficha-grabado').hidden = !esMate(p) || !p.hay;
+  $('ficha-grabado').hidden = !p.grabable || !p.hay;
   $('quiere-grabado').checked = ficha.grabado;
   $('texto-grabado').textContent = `Lo quiero grabado (+${pesos(CONFIG.grabado)})`;
   $('frase').value = ficha.frase;
@@ -241,7 +241,7 @@ function pintarLinea(l, i, muchos) {
   const li = crear('li', {}, crear('div', { className: 'renglon' }, crear('h3', {}, p.nombre), crear('b', { className: 'precio' }, muchos ? '' : pesos(subtotal(l)))));
   if (elegido) li.append(crear('p', { className: 'elegido' }, elegido));
   const enlaces = crear('div', { className: 'enlaces' });
-  if (tieneOpciones(p)) enlaces.append(boton(esMate(p) && !l.grabado ? 'Grabarlo' : 'Cambiar', 'cambiar', `Cambiar ${p.nombre}`, 'enlace'));
+  if (tieneOpciones(p)) enlaces.append(boton(p.grabable && !p.opcion && !l.grabado ? 'Grabarlo' : 'Cambiar', 'cambiar', `Cambiar ${p.nombre}`, 'enlace'));
   enlaces.append(boton('Quitar', 'quitar', `Quitar ${p.nombre}`, 'enlace'));
   li.append(crear('div', { className: 'contador' }, enlaces,
     boton('−', 'restar', `Uno menos de ${p.nombre}`, 'redondo'), crear('b', {}, String(l.cantidad)), boton('+', 'agregar', `Uno más de ${p.nombre}`, 'redondo')));
@@ -257,7 +257,7 @@ function pintarCarrito() {
   $('lineas').replaceChildren(...carrito.map((l, i) => pintarLinea(l, i, muchos)));
   $('vacio').hidden = n > 0;
   $('pie-carrito').hidden = !n;
-  const aviso = nota || (muchos ? 'Son unos cuantos mates. Te armamos un presupuesto por WhatsApp, y si son para regalar podemos grabarles tu logo.' : '');
+  const aviso = nota || (muchos ? 'Son unos cuantos mates. Te armamos un presupuesto por WhatsApp, y si los querés con un logo, contanos ahí.' : '');
   $('nota-carrito').hidden = !aviso;
   $('nota-carrito').textContent = aviso;
   // Si la promo junta colores distintos, el total es menor que la suma de las líneas: se aclara.
@@ -275,7 +275,10 @@ function limpiarCarrito() {
   const fuera = [];
   carrito = carrito.filter((l) => {
     const p = buscar(l.id);
-    if (p?.hay && p.precio) return true;
+    if (p?.hay && p.precio) {
+      if (!p.grabable) Object.assign(l, { grabado: false, frase: '' });
+      return true;
+    }
     if (p) fuera.push(p.nombre);
     return false;
   });
@@ -298,7 +301,7 @@ async function actualizar() {
     if (!d.ok || !Array.isArray(d.productos) || !d.productos.length) throw new Error('respuesta');
     if (d.grabado) CONFIG.grabado = d.grabado;
     guardar('planilla', d.productos);
-    $('precio-grabado').textContent = `+${pesos(CONFIG.grabado)} por mate`;
+    $('precio-grabado').textContent = `+${pesos(CONFIG.grabado)} por pieza`;
     if (JSON.stringify(armar(d.productos)) !== JSON.stringify(productos)) usar(d.productos); else pintarCarrito();
     $('aviso').hidden = true;
   } catch {
@@ -310,7 +313,7 @@ async function actualizar() {
 // ---------- Eventos ----------
 
 for (const a of document.querySelectorAll('[data-wa]')) Object.assign(a, { href: wa(a.dataset.wa), target: '_blank', rel: 'noopener' });
-$('precio-grabado').textContent = `+${pesos(CONFIG.grabado)} por mate`;
+$('precio-grabado').textContent = `+${pesos(CONFIG.grabado)} por pieza`;
 
 $('catalogo').addEventListener('click', (e) => {
   const b = e.target.closest('[data-sumar], [data-ver]');

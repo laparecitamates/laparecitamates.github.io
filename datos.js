@@ -11,8 +11,8 @@ const CONFIG = {
 
 // Botones de arriba, en orden. "palabras" ubica sola una fila nueva de la planilla según cómo empieza su nombre.
 const SECCIONES = [
-  { id: 'mates', nombre: 'Mates', frase: 'Todos los mates se pueden grabar' },
-  { id: 'bombillas', nombre: 'Bombillas', frase: 'La que nunca aparece cuando la buscás', palabras: ['bombilla', 'bombillon'] },
+  { id: 'mates', nombre: 'Mates', frase: 'Tocá un tipo y vas directo' },
+  { id: 'bombillas', nombre: 'Bombillas', frase: 'Lisas, pico de loro y cinceladas', palabras: ['bombilla', 'bombillon'] },
   { id: 'termos', nombre: 'Termos', frase: 'Para que la ronda no se corte', palabras: ['termo'] },
   { id: 'accesorios', nombre: 'Accesorios', frase: 'Para llevar el equipo a todos lados', palabras: [] }, // acá cae lo que no entra en otra
   { id: 'yerbas', nombre: 'Yerbas', frase: 'Sin yerba no hay parecita', palabras: ['yerba '] },
@@ -28,13 +28,14 @@ const TIPOS = [
 
 // "planilla": nombre exacto en Stock (si hay dos filas, alcanza con que una tenga stock).
 // "plural": cómo se nombra en el mensaje cuando piden más de uno. "fem": la bombilla, la yerba.
+// "grabable": los mates de virola chata (la máquina graba desde arriba) y el termo.
 // "opcion": lo que elige el cliente. "antes" es lo que va delante del valor en el mensaje.
 const color = (...valores) => ({ nombre: 'Color', antes: 'color ', valores });
 const FICHAS = [
-  { planilla: ['Imperial Algarrobo'], nombre: 'Imperial de algarrobo', plural: 'imperiales de algarrobo', detalle: 'Virola con guarda labrada', foto: 'imperial-algarrobo' },
+  { planilla: ['Imperial Algarrobo'], grabable: true, nombre: 'Imperial de algarrobo', plural: 'imperiales de algarrobo', detalle: 'Virola con guarda labrada', foto: 'imperial-algarrobo' },
   { planilla: ['Imperial Calabaza'], nombre: 'Imperial de calabaza', plural: 'imperiales de calabaza', detalle: 'Forrado en negro, con guarda', foto: 'imperial-calabaza' },
-  { planilla: ['Camionero Algarrobo'], nombre: 'Camionero de algarrobo', plural: 'camioneros de algarrobo', detalle: 'Madera', foto: 'camionero-algarrobo' },
-  { planilla: ['Camionero Calabaza'], nombre: 'Camionero de calabaza', plural: 'camioneros de calabaza', detalle: 'Forrado en negro', foto: 'camionero-calabaza' },
+  { planilla: ['Camionero Algarrobo'], grabable: true, nombre: 'Camionero de algarrobo', plural: 'camioneros de algarrobo', detalle: 'Madera', foto: 'camionero-algarrobo' },
+  { planilla: ['Camionero Calabaza'], grabable: true, nombre: 'Camionero de calabaza', plural: 'camioneros de calabaza', detalle: 'Forrado en negro', foto: 'camionero-calabaza' },
   { planilla: ['Camionero criollo cuero crudo'], nombre: 'Camionero criollo', plural: 'camioneros criollos', detalle: 'Cuero crudo, fleje de alpaca' },
   { planilla: ['Torpedo Algarrobo (cincelado)'], nombre: 'Torpedo cincelado', plural: 'torpedos cincelados', detalle: 'Algarrobo, virola labrada', foto: 'torpedo-cincelado' },
   { planilla: ['Torpedo Algarrobo (liso)'], nombre: 'Torpedo de algarrobo', plural: 'torpedos de algarrobo', detalle: 'Madera, virola lisa', foto: 'torpedo-algarrobo' },
@@ -45,7 +46,7 @@ const FICHAS = [
   { planilla: ['Bombilla Pico de Loro'], nombre: 'Bombilla pico de loro', plural: 'bombillas pico de loro', fem: true, detalle: 'Acero, corta de 16 cm', foto: 'pico-de-loro' },
   { planilla: ['Bombilla pico de loro trenzada (cincelada)'], nombre: 'Pico de loro trenzada', enMensaje: 'bombilla pico de loro trenzada', plural: 'bombillas pico de loro trenzadas', fem: true, detalle: 'Plateada, cincelada' },
   { planilla: ['Bombillas Chatas'], nombre: 'Bombilla lisa', plural: 'bombillas lisas', fem: true, detalle: 'Acero', foto: 'bombilla-lisa' },
-  { planilla: ['Termos'], nombre: 'Termo media manija', plural: 'termos media manija', detalle: 'Acero, 1 litro', foto: 'termo' },
+  { planilla: ['Termos'], grabable: true, nombre: 'Termo media manija', plural: 'termos media manija', detalle: 'Acero, 1 litro', foto: 'termo' },
   { planilla: ['Canasta Matera'], nombre: 'Canasta matera', plural: 'canastas materas', fem: true, detalle: 'Símil cuero. Cuadrada o redonda', foto: 'canasta', opcion: { nombre: 'Forma', antes: 'de forma ', valores: ['Cuadrada', 'Redonda'] } },
   { planilla: ['Canasta para el Auto'], nombre: 'Matera para el auto', plural: 'materas para el auto', fem: true, detalle: 'Símil cuero', foto: 'matera-auto' },
   { planilla: ['Yerbera/Azucarera'], seccion: 'accesorios', nombre: 'Yerbera o azucarera', enMensaje: 'yerbera', plural: 'yerberas', fem: true, detalle: 'Chocolate o negro. 2 por $10.000', foto: 'yerbera', promo: { cada: 2, precio: 10000 }, opcion: color('Chocolate', 'Negro') },
