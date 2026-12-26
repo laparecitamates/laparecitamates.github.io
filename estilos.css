@@ -1,4 +1,4 @@
-@font-face { font-family: Fraunces; src: url(fuentes/fraunces.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Alfa Slab'; src: url(fuentes/alfa-slab.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'DM Sans'; src: url(fuentes/dm-sans.woff2) format('woff2'); font-weight: 100 1000; font-display: swap; }
 
 /* Medidas: base de 8 px y módulo G de 32 px. Entre bloques van 3G. */
@@ -15,9 +15,9 @@
 html { scroll-behavior: smooth; scroll-padding-top: 0; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--crema); color: var(--tostado); font: 17px/24px 'DM Sans', system-ui, sans-serif; }
 body.con-barra { padding-bottom: 88px; }
-h1, h2, h3, .precio { font-family: Fraunces, Georgia, serif; font-weight: 700; margin: 0; }
+h1, h2, h3, h4, .precio { font-family: 'Alfa Slab', Rockwell, Georgia, serif; font-weight: 400; margin: 0; }
 h1, h2 { font-size: 32px; line-height: 40px; text-wrap: balance; }
-h3 { font-size: 17px; line-height: 24px; font-weight: 600; }
+h3 { font-size: 17px; line-height: 24px; }
 p, dl, dd, ul { margin: 0; padding: 0; }
 img { display: block; max-width: 100%; }
 a { color: var(--algarrobo); }
@@ -30,10 +30,13 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .marca span { font-weight: 700; flex: 1; }
 .marca a { display: flex; align-items: center; min-height: 48px; }
 
-.portada { background: var(--tostado); color: var(--crema); display: grid; }
-.portada img { width: 100%; height: 320px; object-fit: cover; object-position: 50% 40%; }
-.portada div { padding: var(--g) var(--margen); display: grid; gap: 16px; align-content: center; }
-.portada p { max-width: 36ch; }
+.portada { background: var(--algarrobo); color: var(--papel); }
+.ronda { display: grid; grid-template-columns: 1fr 1fr; }
+.ronda img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.portada .texto { padding: var(--g) var(--margen); }
+.portada h1 { font-size: clamp(44px, 11.6vw, 88px); line-height: 1; }
+.portada .boton { padding-inline: 24px; }
+.portada p { text-wrap: balance; }
 
 #secciones { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 8px var(--margen); background: var(--crema); border-bottom: 1px solid var(--linea); }
 #secciones::-webkit-scrollbar { display: none; }
@@ -98,22 +101,20 @@ dialog::backdrop { background: #2b201bb3; }
 .contador span { flex: 1; color: var(--suave); font-size: 15px; line-height: 20px; }
 .contador b { min-width: 24px; text-align: center; }
 .pie { position: sticky; bottom: 0; background: var(--papel); padding: 16px 0 calc(16px + env(safe-area-inset-bottom)); display: grid; gap: 16px; }
-.total b { font: 700 24px/32px Fraunces, serif; }
+.total b { font: 400 24px/32px 'Alfa Slab', Rockwell, Georgia, serif; }
 
 /* Portada, tipos de mate e historia */
-.portada h1 { font-size: clamp(40px, 11vw, 80px); line-height: 1.04; letter-spacing: -.02em; }
-.portada .boton { justify-self: start; padding-inline: 24px; }
 .portada :focus-visible { outline-color: var(--miel); }
 #catalogo h2 { margin-bottom: 0; }
 .frase { color: var(--suave); margin-bottom: 24px; }
-h4 { margin: 0; font: 600 17px/24px Fraunces, Georgia, serif; }
+h4 { margin: 0; font: 400 17px/24px 'Alfa Slab', Rockwell, Georgia, serif; }
 .tipo { scroll-margin-top: 97px; margin-top: 40px; }
-.tipo h3 { font-size: 24px; line-height: 32px; font-weight: 700; margin-bottom: 16px; }
+.tipo h3 { font-size: 24px; line-height: 32px; margin-bottom: 16px; }
 .tipos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--calle); }
 .tipos a { display: flex; flex-direction: column; color: var(--tostado); text-decoration: none; }
 .tipos img { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 16px; }
 .tipos span { padding-top: 8px; font-size: 15px; line-height: 20px; color: var(--suave); }
-.tipos b { display: block; font: 700 17px/24px Fraunces, Georgia, serif; color: var(--algarrobo); text-decoration: underline; text-underline-offset: 4px; }
+.tipos b { display: block; font: 400 17px/24px 'Alfa Slab', Rockwell, Georgia, serif; color: var(--algarrobo); text-decoration: underline; text-underline-offset: 4px; }
 /* Las manos llegan de borde a borde, para que los brazos no queden cortados en el aire. */
 .historia { background: var(--miel); overflow: hidden; padding-top: calc(var(--g) * 1.5); }
 .historia img { width: 100%; height: auto; }
@@ -161,9 +162,9 @@ fieldset input:focus-visible + span { outline: 3px solid var(--algarrobo); outli
 #pie-carrito .total span { max-width: 20ch; }
 
 @media (min-width: 760px) {
-  .portada { grid-template-columns: 1fr 1fr; }
-  .portada img { height: clamp(440px, 42vw, 600px); order: 2; }
-  .portada h1 { font-size: clamp(40px, 5.6vw, 80px); }
+  .ronda { grid-template-columns: repeat(4, 1fr); }
+  .ronda img { aspect-ratio: 1; }
+  .portada .texto { padding-block: calc(var(--g) * 1.5); }
   h2 { font-size: 40px; line-height: 48px; }
   .grilla { grid-template-columns: repeat(3, 1fr); }
   .grabado, .banda .bloque { grid-template-columns: 1fr 1fr; gap: calc(var(--g) * 2); }
