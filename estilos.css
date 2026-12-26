@@ -162,8 +162,8 @@ fieldset input:focus-visible + span { outline: 3px solid var(--algarrobo); outli
 
 @media (min-width: 760px) {
   .portada { grid-template-columns: 1fr 1fr; }
-  .portada img { height: 600px; order: 2; }
-  h1 { font-size: 56px; line-height: 64px; }
+  .portada img { height: clamp(440px, 42vw, 600px); order: 2; }
+  .portada h1 { font-size: clamp(40px, 5.6vw, 80px); }
   h2 { font-size: 40px; line-height: 48px; }
   .grilla { grid-template-columns: repeat(3, 1fr); }
   .grabado, .banda .bloque { grid-template-columns: 1fr 1fr; gap: calc(var(--g) * 2); }
