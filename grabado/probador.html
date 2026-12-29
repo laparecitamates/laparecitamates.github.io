@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Probador de grabados</title>
+<meta name="claude:search" content="Probador de grabados en 3D para mates. Se escribe un nombre, se suma un adorno o se carga un logo, se ve grabado sobre un mate o un termo que gira con el dedo, y se guarda una foto, un video o un link para el cliente. Fondo crema, madera y metal. También: simulador, mockup o configurador de producto.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="escena">
+  <header><h1>Probador de grabados</h1><p id="producto">Camionero de algarrobo</p></header>
+  <p id="aviso">Cebando el mate en 3D…</p>
+  <div class="vistas"><button id="arriba" type="button">Ver el grabado</button><button id="girar" type="button" aria-pressed="false">Girar solo</button></div>
+</div>
+<main>
+  <section>
+    <h2>Producto</h2>
+    <label>Modelo<select id="modelo"><option value="camionero-algarrobo">Camionero de algarrobo</option><option value="imperial-algarrobo">Imperial de algarrobo</option><option value="camionero-calabaza">Camionero de calabaza</option><option value="termo">Termo media manija</option></select></label>
+  </section>
+  <section>
+    <h2>Empezar con un ejemplo</h2>
+    <div class="fila" id="ejemplos"></div>
+  </section>
+  <section>
+    <h2>Texto</h2>
+    <label>Nombre o frase<input type="text" id="texto" maxlength="40" value="Luis" autocomplete="off"></label>
+    <div class="par">
+      <label>Letra<select id="letra"><option value="serif">Clásica</option><option value="fraunces">Fraunces</option><option value="sans">Moderna</option><option value="cursiva">Inclinada</option></select></label>
+      <label>Tamaño<input type="range" id="tamTexto" min="40" max="130" value="100"></label>
+    </div>
+    <div class="par">
+      <label>Adorno<select id="adorno"><option value="">Ninguno</option><option value="laureles" selected>Laureles</option><option value="flores">Flores</option><option value="corazones">Corazones</option><option value="estrellas">Estrellas</option></select></label>
+      <label><span id="rotuloTexto">Lugar en la virola</span><input type="range" id="angTexto" min="-180" max="180" value="0"></label>
+    </div>
+    <label><span id="rotuloTexto2">Texto en la parte de abajo</span><input type="text" id="texto2" maxlength="40" autocomplete="off"></label>
+  </section>
+  <section>
+    <h2>Logo o dibujo</h2>
+    <div class="fila"><label class="archivo">Cargar imagen<input type="file" id="archivo" accept="image/*"></label><button type="button" id="quitar">Quitar</button></div>
+    <p class="nota" id="notaLogo">Ahora está puesto el logo de La Parecita como ejemplo.</p>
+    <div class="par">
+      <label>Tamaño<input type="range" id="tamLogo" min="30" max="180" value="105"></label>
+      <label><span id="rotuloLogo">Lugar en la virola</span><input type="range" id="angLogo" min="0" max="360" value="180"></label>
+      <label>Cuánto se marca<input type="range" id="fuerza" min="5" max="95" value="50"></label>
+      <label class="tilde"><input type="checkbox" id="invertir">Invertir</label>
+    </div>
+  </section>
+  <section>
+    <h2>Para mandar por WhatsApp</h2>
+    <div class="fila"><button type="button" class="fuerte" id="copiar">Copiar link para el cliente</button></div>
+    <div id="linkCaja" hidden><p class="nota" id="linkNota" role="status"></p><input type="text" id="link" readonly aria-label="Link para el cliente"></div>
+    <div class="fila"><button type="button" id="foto">Guardar foto</button><button type="button" id="video">Guardar video</button><button type="button" id="bajarVideo" hidden>Descargar el video</button></div>
+    <p class="nota" id="estado" role="status"></p>
+    <p class="nota">El cliente abre el link, gira el producto y no puede cambiar nada. La foto y el video llevan el aviso "Imagen de referencia".</p>
+  </section>
+</main>
+<script src="three-0.159.min.js"></script>
+<script src="fflate-0.8.2.js"></script>
+<script src="probador.js"></script>
+</body>
+</html>
