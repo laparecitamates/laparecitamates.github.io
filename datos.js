@@ -29,6 +29,7 @@ const TIPOS = [
 // "planilla": nombre exacto en Stock (si hay dos filas, alcanza con que una tenga stock).
 // "plural": cómo se nombra en el mensaje cuando piden más de uno. "fem": la bombilla, la yerba.
 // "grabable": los mates de virola chata (la máquina graba desde arriba) y el termo.
+// "foco": qué parte de una foto vertical se ve en la tarjeta. Al tocarla se ve entera.
 // "opcion": lo que elige el cliente. "antes" es lo que va delante del valor en el mensaje.
 const color = (...valores) => ({ nombre: 'Color', antes: 'color ', valores });
 const FICHAS = [
@@ -36,15 +37,15 @@ const FICHAS = [
   { planilla: ['Imperial Calabaza'], nombre: 'Imperial de calabaza', plural: 'imperiales de calabaza', detalle: 'Forrado en negro, con guarda', foto: 'imperial-calabaza' },
   { planilla: ['Camionero Algarrobo'], grabable: true, nombre: 'Camionero de algarrobo', plural: 'camioneros de algarrobo', detalle: 'Madera', foto: 'camionero-algarrobo' },
   { planilla: ['Camionero Calabaza'], grabable: true, nombre: 'Camionero de calabaza', plural: 'camioneros de calabaza', detalle: 'Forrado en negro', foto: 'camionero-calabaza' },
-  { planilla: ['Camionero criollo cuero crudo'], nombre: 'Camionero criollo', plural: 'camioneros criollos', detalle: 'Cuero crudo, fleje de alpaca' },
+  { planilla: ['Camionero criollo cuero crudo'], foto: 'camionero-criollo', foco: '20% 40%', nombre: 'Camionero criollo', plural: 'camioneros criollos', detalle: 'Cuero crudo, fleje de alpaca' },
   { planilla: ['Torpedo Algarrobo (cincelado)'], nombre: 'Torpedo cincelado', plural: 'torpedos cincelados', detalle: 'Algarrobo, virola labrada', foto: 'torpedo-cincelado' },
   { planilla: ['Torpedo Algarrobo (liso)'], nombre: 'Torpedo de algarrobo', plural: 'torpedos de algarrobo', detalle: 'Madera, virola lisa', foto: 'torpedo-algarrobo' },
   { planilla: ['Torpedo Calabaza'], nombre: 'Torpedo de calabaza', plural: 'torpedos de calabaza', detalle: 'Bordó o negro', foto: 'torpedo-calabaza', opcion: color('Bordó', 'Negro') },
   { planilla: ['Torpedo chico'], nombre: 'Torpedo chico', plural: 'torpedos chicos', detalle: '' },
   { planilla: ['Mate Pampa'], nombre: 'Mate Pampa', plural: 'mates Pampa', detalle: 'Viene con bombilla. Varios colores', foto: 'pampa', opcion: color('Turquesa', 'Verde oliva', 'Lila') },
-  { planilla: ['Mate perita algarrobo grande'], nombre: 'Perita de algarrobo', plural: 'peritas de algarrobo', fem: true, detalle: 'Madera barnizada' },
+  { planilla: ['Mate perita algarrobo grande'], foto: 'perita', foco: '50% 72%', nombre: 'Perita de algarrobo', plural: 'peritas de algarrobo', fem: true, detalle: 'Madera barnizada' },
   { planilla: ['Bombilla Pico de Loro'], nombre: 'Bombilla pico de loro', plural: 'bombillas pico de loro', fem: true, detalle: 'Acero, corta de 16 cm', foto: 'pico-de-loro' },
-  { planilla: ['Bombilla pico de loro trenzada (cincelada)'], nombre: 'Pico de loro trenzada', enMensaje: 'bombilla pico de loro trenzada', plural: 'bombillas pico de loro trenzadas', fem: true, detalle: 'Plateada, cincelada' },
+  { planilla: ['Bombilla pico de loro trenzada (cincelada)'], foto: 'pico-de-loro-trenzada', foco: '50% 90%', nombre: 'Pico de loro trenzada', enMensaje: 'bombilla pico de loro trenzada', plural: 'bombillas pico de loro trenzadas', fem: true, detalle: 'Plateada, cincelada' },
   { planilla: ['Bombillas Chatas'], nombre: 'Bombilla lisa', plural: 'bombillas lisas', fem: true, detalle: 'Acero', foto: 'bombilla-lisa' },
   { planilla: ['Termos'], grabable: true, nombre: 'Termo media manija', plural: 'termos media manija', detalle: 'Acero, 1 litro', foto: 'termo' },
   { planilla: ['Canasta Matera'], nombre: 'Canasta matera', plural: 'canastas materas', fem: true, detalle: 'Símil cuero. Cuadrada o redonda', foto: 'canasta', opcion: { nombre: 'Forma', antes: 'de forma ', valores: ['Cuadrada', 'Redonda'] } },
@@ -54,8 +55,8 @@ const FICHAS = [
   { planilla: ['Yerba BALDO 1kg'], nombre: 'Baldo', enMensaje: 'yerba Baldo de 1 kg', plural: 'yerbas Baldo de 1 kg', fem: true, detalle: '1 kg', foto: 'yerba-baldo' },
   { planilla: ['Yerba REY BLANCO', 'Yerba REI VERDE 500g'], nombre: 'Rei Verde clásica', enMensaje: 'yerba Rei Verde clásica', plural: 'yerbas Rei Verde clásicas', fem: true, detalle: '500 g', foto: 'yerba-rei-clasica' },
   { planilla: ['Yerba REY NEGRA'], nombre: 'Rei Verde premium', enMensaje: 'yerba Rei Verde premium', plural: 'yerbas Rei Verde premium', fem: true, detalle: '500 g', foto: 'yerba-rei-premium' },
-  { planilla: ['Yerba CANARIAS tradicional 500g'], nombre: 'Canarias tradicional', enMensaje: 'yerba Canarias tradicional', plural: 'yerbas Canarias tradicionales', fem: true, detalle: '500 g' },
-  { planilla: ['Yerba Pindaré 500g'], nombre: 'Pindaré', enMensaje: 'yerba Pindaré', plural: 'yerbas Pindaré', fem: true, detalle: '500 g' },
+  { planilla: ['Yerba CANARIAS tradicional 500g'], foto: 'yerba-canarias', foco: '50% 62%', nombre: 'Canarias tradicional', enMensaje: 'yerba Canarias tradicional', plural: 'yerbas Canarias tradicionales', fem: true, detalle: '500 g' },
+  { planilla: ['Yerba Pindaré 500g'], foto: 'yerba-pindare', foco: '50% 80%', nombre: 'Pindaré', enMensaje: 'yerba Pindaré', plural: 'yerbas Pindaré', fem: true, detalle: '500 g' },
 ];
 
 // Copia de la planilla del 26/12/2026, por si no se puede leer en el momento.

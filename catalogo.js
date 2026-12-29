@@ -94,7 +94,7 @@ const mensajePregunta = (p, l) => {
 
 function imagen(p, className) {
   return p.foto
-    ? crear('img', { src: `fotos/${p.foto}.jpg`, alt: p.nombre, loading: 'lazy', className })
+    ? crear('img', { src: `fotos/${p.foto}.jpg`, alt: p.nombre, loading: 'lazy', className: p.foco ? className + ' vertical' : className, style: p.foco ? `object-position: ${p.foco}` : '' })
     : crear('div', { className: className + ' sin-foto' }, crear('img', { src: 'fotos/isotipo.png', alt: '' }));
 }
 

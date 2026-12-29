@@ -130,6 +130,7 @@ dialog { max-height: 92dvh; }
 #ficha .hoja { position: relative; padding-top: 0; }
 #ficha-foto { margin: 0 -16px; }
 #ficha-foto .foto { max-height: 34dvh; }
+@media (max-width: 759px) { #ficha-foto .vertical { object-fit: contain; background: #e0d2b9; } }
 .cerrar { position: absolute; right: 16px; top: 16px; z-index: 1; }
 .ficha-datos { display: grid; gap: 8px; padding-top: 24px; }
 .ficha-datos h2 { font-size: 24px; line-height: 32px; }
@@ -175,10 +176,10 @@ fieldset input:focus-visible + span { outline: 3px solid var(--algarrobo); outli
   .historia div { grid-template-columns: 1fr 1fr; column-gap: calc(var(--g) * 2); padding-block: calc(var(--g) * 2); }
   .historia h2 { grid-row: 1 / 3; }
   #ficha { max-width: 880px; }
-  #ficha .hoja { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; padding: 0 32px 0 0; }
+  #ficha .hoja { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; padding: 0 32px 0 0; grid-template-rows: 1fr auto; }
   #ficha-foto { margin: 0; grid-row: 1 / 3; }
   #ficha-foto .foto { height: 100%; max-height: none; min-height: 480px; aspect-ratio: auto; }
-  .ficha-datos { padding-top: 32px; padding-right: 48px; }
+  .ficha-datos { align-content: start; padding-top: 32px; padding-right: 48px; }
   footer.bloque { grid-template-columns: repeat(3, 1fr); }
   .aviso { grid-column: 1 / -1; }
   dialog { margin: auto; border-radius: 24px; }
