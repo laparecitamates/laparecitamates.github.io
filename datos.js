@@ -21,7 +21,7 @@ const SECCIONES = [
 // Tipos de mate: salen arriba de los mates, para ayudar a elegir.
 const TIPOS = [
   { id: 'imperiales', nombre: 'Imperiales', frase: 'Los más vestidos, con la virola ancha y labrada', foto: 'imperial-calabaza', palabras: ['imperial'] },
-  { id: 'camioneros', nombre: 'Camioneros', frase: 'De boca ancha, los clásicos de la ronda', foto: 'camionero-calabaza', palabras: ['camionero'] },
+  { id: 'camioneros', nombre: 'Camioneros', frase: 'De boca ancha, los clásicos de la ronda', foto: 'camionero-algarrobo', palabras: ['camionero'] },
   { id: 'torpedos', nombre: 'Torpedos', frase: 'Redondos, para abrazar con la mano', foto: 'torpedo-algarrobo', palabras: ['torpedo'] },
   { id: 'otros', nombre: 'Pampa y perita', frase: 'Sin vueltas, para todos los días', foto: 'pampa', palabras: ['mate '] },
 ];
@@ -35,7 +35,6 @@ const FICHAS = [
   { planilla: ['Imperial Algarrobo'], grabable: true, nombre: 'Imperial de algarrobo', plural: 'imperiales de algarrobo', detalle: 'Virola con guarda labrada', foto: 'imperial-algarrobo' },
   { planilla: ['Imperial Calabaza'], nombre: 'Imperial de calabaza', plural: 'imperiales de calabaza', detalle: 'Forrado en negro, con guarda', foto: 'imperial-calabaza' },
   { planilla: ['Camionero Algarrobo'], grabable: true, nombre: 'Camionero de algarrobo', plural: 'camioneros de algarrobo', detalle: 'Madera', foto: 'camionero-algarrobo' },
-  { planilla: ['Camionero Calabaza'], grabable: true, nombre: 'Camionero de calabaza', plural: 'camioneros de calabaza', detalle: 'Forrado en negro', foto: 'camionero-calabaza' },
   { planilla: ['Camionero criollo cuero crudo'], nombre: 'Camionero criollo', plural: 'camioneros criollos', detalle: 'Cuero crudo, fleje de alpaca' },
   { planilla: ['Torpedo Algarrobo (cincelado)'], nombre: 'Torpedo cincelado', plural: 'torpedos cincelados', detalle: 'Algarrobo, virola labrada', foto: 'torpedo-cincelado' },
   { planilla: ['Torpedo Algarrobo (liso)'], nombre: 'Torpedo de algarrobo', plural: 'torpedos de algarrobo', detalle: 'Madera, virola lisa', foto: 'torpedo-algarrobo' },
@@ -57,6 +56,9 @@ const FICHAS = [
   { planilla: ['Yerba CANARIAS tradicional 500g'], nombre: 'Canarias tradicional', enMensaje: 'yerba Canarias tradicional', plural: 'yerbas Canarias tradicionales', fem: true, detalle: '500 g' },
   { planilla: ['Yerba Pindaré 500g'], nombre: 'Pindaré', enMensaje: 'yerba Pindaré', plural: 'yerbas Pindaré', fem: true, detalle: '500 g' },
 ];
+
+// Filas de la planilla que no se muestran en la página, aunque tengan stock.
+const OCULTOS = ['Camionero Calabaza'];
 
 // Copia de la planilla del 26/12/2026, por si no se puede leer en el momento.
 const COPIA = [

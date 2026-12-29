@@ -34,6 +34,7 @@ function ubicar(nombre) {
 // Une las filas de la planilla con las fotos y textos de datos.js.
 function armar(filas) {
   const pendientes = new Map(filas.map((f) => [clave(f.nombre), f]));
+  for (const n of OCULTOS) pendientes.delete(clave(n));
   const lista = [];
   for (const ficha of FICHAS) {
     const suyas = ficha.planilla.map(clave).filter((n) => pendientes.has(n)).map((n) => {
