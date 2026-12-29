@@ -21,6 +21,15 @@ let carrito = []; // { id, opcion, grabado, frase, cantidad }
 let nota = '';
 let ficha = null; // lo que se está eligiendo: una línea más "linea", su lugar en el carrito si se está cambiando
 
+// El botón "atrás" del celular cierra la ventana abierta en vez de salir del catálogo.
+function abrir(ventana) {
+  ventana.showModal();
+  if (!history.state?.ventana) history.pushState({ ventana: true }, '');
+}
+addEventListener('popstate', () => {
+  if (!history.state?.ventana) for (const d of document.querySelectorAll('dialog[open]')) d.close();
+});
+
 // ---------- Productos ----------
 
 function ubicar(nombre) {
@@ -109,10 +118,12 @@ const mensajePregunta = (p, l) => {
 
 // ---------- Catálogo ----------
 
-function imagen(p, className) {
-  return p.foto
-    ? crear('img', { src: `fotos/${p.foto}.jpg`, alt: p.nombre, loading: 'lazy', className: p.foco ? className + ' vertical' : className, style: p.foco ? `object-position: ${p.foco}` : '' })
-    : crear('div', { className: className + ' sin-foto' }, crear('img', { src: 'fotos/isotipo.png', alt: '' }));
+// Con "entera" la foto se ve completa y lo que sobra del recuadro se llena con la misma foto desenfocada.
+function imagen(p, className, entera = p.entera) {
+  if (!p.foto) return crear('div', { className: className + ' sin-foto' }, crear('img', { src: 'fotos/isotipo.png', alt: '' }));
+  const foto = (props) => crear('img', { src: `fotos/${p.foto}.jpg`, loading: 'lazy', ...props });
+  return crear('div', { className: entera ? className + ' entera' : className },
+    foto({ alt: '', className: 'fondo' }), foto({ alt: p.nombre, style: p.foco ? `object-position: ${p.foco}` : '' }));
 }
 
 const textoSumar = (p) => { const n = enCarrito(p.id); return n ? `En el carrito (${n})` : 'Añadir al carrito'; };
@@ -151,13 +162,12 @@ function pintar() {
     if (s.id === 'mates') {
       const tipos = TIPOS.filter((t) => suyos.some((p) => p.tipo === t.id));
       bloque.append(crear('div', { className: 'tipos' }, ...tipos.map((t) => crear('a', { href: '#' + t.id },
-        crear('img', { src: `fotos/${t.foto}.jpg`, alt: '' }), crear('span', {}, crear('b', {}, t.nombre), t.frase)))));
+        crear('img', { src: `fotos/${t.foto}.jpg`, alt: '', style: t.foco ? `object-position: ${t.foco}` : '' }), crear('span', {}, crear('b', {}, t.nombre), t.frase)))));
       for (const t of tipos) {
         bloque.append(crear('div', { className: 'tipo', id: t.id }, crear('h3', {}, t.nombre), grilla(suyos.filter((p) => p.tipo === t.id))));
       }
     } else bloque.append(grilla(suyos));
     nodos.push(bloque);
-    if (s.id === 'mates') nodos.push($('historia').content.cloneNode(true));
   }
   $('catalogo').replaceChildren(...nodos);
   if ($('secciones').dataset.lista !== usadas.map((s) => s.id).join()) {
@@ -191,7 +201,7 @@ function marcarSeccion() {
 function abrirFicha(id, linea = -1) {
   const p = buscar(id);
   ficha = linea >= 0 ? { ...carrito[linea], linea } : { id, opcion: '', grabado: false, frase: '', cantidad: 1, linea };
-  $('ficha-foto').replaceChildren(imagen(p, 'foto'));
+  $('ficha-foto').replaceChildren(imagen(p, 'foto', true));
   $('ficha-foto').className = p.hay ? '' : 'agotado';
   $('ficha-nombre').textContent = p.nombre;
   $('ficha-detalle').textContent = p.detalle;
@@ -209,7 +219,7 @@ function abrirFicha(id, linea = -1) {
   $('ficha-form').classList.toggle('no-hay', !p.hay || !p.precio);
   pintarFicha();
   if (linea < 0) contar('miró', p.nombre);
-  if (!$('ficha').open) $('ficha').showModal();
+  if (!$('ficha').open) abrir($('ficha'));
   $('ficha-form').scrollTop = 0; $('ficha').scrollTop = 0;
 }
 
@@ -259,7 +269,7 @@ function pintarBombillas(lista) {
   lista.replaceChildren(...bombillas().map((p) => {
     const b = crear('button', { className: 'boton', type: 'button', 'aria-label': `Añadir ${p.nombre}` }, 'Añadir');
     b.dataset.bombilla = p.id;
-    return crear('li', {}, imagen(p, 'foto'), crear('div', {}, crear('h4', {}, p.nombre), crear('b', { className: 'precio' }, pesos(p.precio))), b);
+    return crear('li', {}, imagen(p, 'foto', true), crear('div', {}, crear('h4', {}, p.nombre), crear('b', { className: 'precio' }, pesos(p.precio))), b);
   }));
 }
 let sugerida = false;
@@ -268,7 +278,7 @@ function sugerirBombilla(id) {
   if (sugerida || !esMate(p) || p.conBombilla || !faltaBombilla()) return;
   sugerida = true;
   pintarBombillas($('sugerir').querySelector('.bombillas'));
-  $('sugerir').showModal();
+  abrir($('sugerir'));
 }
 
 function pintarLinea(l, i, muchos) {
@@ -394,7 +404,7 @@ $('ficha-form').addEventListener('submit', (e) => {
   const editaba = ficha.linea >= 0;
   sumar({ ...ficha, frase: ficha.grabado ? ficha.frase.trim() : '' });
   $('ficha').close();
-  if (editaba) $('carrito').showModal(); else sugerirBombilla(p.id);
+  if (editaba) abrir($('carrito')); else sugerirBombilla(p.id);
 });
 
 $('lineas').addEventListener('click', (e) => {
@@ -411,9 +421,10 @@ $('lineas').addEventListener('click', (e) => {
   // La lista se vuelve a dibujar: el foco vuelve al mismo botón.
   ($('lineas').querySelector(`[data-accion=${accion}][data-linea="${i}"]`) || $('carrito').querySelector('[data-cerrar]')).focus();
 });
-$('abrir-carrito').addEventListener('click', () => $('carrito').showModal());
+$('abrir-carrito').addEventListener('click', () => abrir($('carrito')));
 for (const d of [$('carrito'), $('ficha'), $('sugerir')]) {
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-cerrar]')) d.close(); });
+  d.addEventListener('close', () => { if (history.state?.ventana && !document.querySelector('dialog[open]')) history.back(); });
 }
 addEventListener('scroll', marcarSeccion, { passive: true });
 

@@ -52,8 +52,13 @@ main { padding: var(--g) 0 calc(var(--g) * 3); }
 .grilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--calle); }
 .producto { display: flex; flex-direction: column; background: var(--papel); border-radius: 16px; overflow: hidden; }
 .foto { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+div.foto { position: relative; overflow: hidden; background: #e0d2b9; }
+.foto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.foto > .fondo { display: none; filter: blur(16px); transform: scale(1.15); }
+.entera > .fondo { display: block; }
+.entera > img:last-child { object-fit: contain; }
 .sin-foto { display: grid; place-items: center; background: #e0d2b9; }
-.sin-foto img { width: 64%; }
+.sin-foto > img { inset: 0 18%; width: 64%; object-fit: contain; }
 .datos { flex: 1; display: flex; flex-direction: column; padding: 16px 16px 0; }
 .datos p { color: var(--suave); font-size: 15px; line-height: 20px; }
 .precio { color: var(--algarrobo); font-size: 22px; line-height: 32px; font-variant-numeric: lining-nums; }
@@ -103,7 +108,7 @@ dialog::backdrop { background: #2b201bb3; }
 .pie { position: sticky; bottom: 0; background: var(--papel); padding: 16px 0 calc(16px + env(safe-area-inset-bottom)); display: grid; gap: 16px; }
 .total b { font: 400 24px/32px 'Alfa Slab', Rockwell, Georgia, serif; }
 
-/* Portada, tipos de mate e historia */
+/* Portada y tipos de mate */
 .portada :focus-visible { outline-color: var(--miel); }
 #catalogo h2 { margin-bottom: 0; }
 .frase { color: var(--suave); margin-bottom: 24px; }
@@ -112,25 +117,19 @@ h4 { margin: 0; font: 400 17px/24px 'Alfa Slab', Rockwell, Georgia, serif; }
 .tipo h3 { font-size: 24px; line-height: 32px; margin-bottom: 16px; }
 .tipos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--calle); }
 .tipos a { display: flex; flex-direction: column; color: var(--tostado); text-decoration: none; }
-.tipos img { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 16px; }
+.tipos img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 16px; }
 .tipos span { padding-top: 8px; font-size: 15px; line-height: 20px; color: var(--suave); }
 .tipos b { display: block; font: 400 17px/24px 'Alfa Slab', Rockwell, Georgia, serif; color: var(--algarrobo); text-decoration: underline; text-underline-offset: 4px; }
-/* Las manos llegan de borde a borde, para que los brazos no queden cortados en el aire. */
-.historia { background: var(--miel); overflow: hidden; padding-top: calc(var(--g) * 1.5); }
-.historia img { width: 100%; height: auto; }
-.historia div { display: grid; gap: 16px; padding: var(--g) var(--margen) calc(var(--g) * 1.5); }
-.historia p { max-width: 56ch; }
 
 /* Foto que se toca */
 .ver { display: block; width: 100%; padding: 0; position: relative; }
 .ver:focus-visible { outline-offset: -3px; }
 
 /* Ficha y carrito */
-dialog { max-height: 92dvh; }
+dialog { max-height: 92dvh; overscroll-behavior: contain; }
 #ficha .hoja { position: relative; padding-top: 0; }
 #ficha-foto { margin: 0 -16px; }
-#ficha-foto .foto { max-height: 34dvh; }
-@media (max-width: 759px) { #ficha-foto .vertical { object-fit: contain; background: #e0d2b9; } }
+#ficha-foto .foto { max-height: 40dvh; }
 .cerrar { position: absolute; right: 16px; top: 16px; z-index: 1; }
 .ficha-datos { display: grid; gap: 8px; padding-top: 24px; }
 .ficha-datos h2 { font-size: 24px; line-height: 32px; }
@@ -173,7 +172,6 @@ fieldset input:focus-visible + span { outline: 3px solid var(--algarrobo); outli
 
 @media (min-width: 760px) {
   .ronda { grid-template-columns: repeat(4, 1fr); }
-  .ronda img { aspect-ratio: 1; }
   .portada .texto { padding-block: calc(var(--g) * 1.5); }
   h2 { font-size: 40px; line-height: 48px; }
   .grilla { grid-template-columns: repeat(3, 1fr); }
@@ -182,12 +180,10 @@ fieldset input:focus-visible + span { outline: 3px solid var(--algarrobo); outli
   .datos p, .acciones .boton { font-size: 16px; }
   h4 { font-size: 20px; }
   .tipos { grid-template-columns: repeat(4, 1fr); }
-  .historia div { grid-template-columns: 1fr 1fr; column-gap: calc(var(--g) * 2); padding-block: calc(var(--g) * 2); }
-  .historia h2 { grid-row: 1 / 3; }
   #ficha { max-width: 880px; }
   #ficha .hoja { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; padding: 0 32px 0 0; grid-template-rows: 1fr auto; }
   #ficha-foto { margin: 0; grid-row: 1 / 3; }
-  #ficha-foto .foto { height: 100%; max-height: none; min-height: 480px; aspect-ratio: auto; }
+  #ficha-foto .foto { height: 100%; max-height: none; min-height: min(480px, 92dvh); aspect-ratio: auto; }
   .ficha-datos { align-content: start; padding-top: 32px; padding-right: 48px; }
   footer.bloque { grid-template-columns: repeat(3, 1fr); }
   .aviso { grid-column: 1 / -1; }
@@ -197,17 +193,11 @@ fieldset input:focus-visible + span { outline: 3px solid var(--algarrobo); outli
 @media (min-width: 1100px) { .grilla { grid-template-columns: repeat(4, 1fr); } }
 @media (hover: hover) { .boton:hover, .barra:hover { filter: brightness(1.08); } .marca a:hover, footer a:hover { text-decoration-thickness: 2px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.foto[src*="termo"] { object-position: 50% 20%; }
 /* En el celular, el último producto que queda solo ocupa las dos columnas. */
 @media (max-width: 759px) {
   .producto:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template: 1fr auto / calc(50% - var(--calle) / 2) 1fr; }
   .producto:last-child:nth-child(odd) .ver { grid-row: 1 / 3; }
   .producto:last-child:nth-child(odd) .foto { height: 100%; aspect-ratio: auto; }
-}
-
-/* En pantallas anchas el texto va en los huecos del dibujo, a los lados de la bombilla. */
-@media (min-width: 1400px) {
-  .historia { position: relative; padding-top: calc(var(--g) * 2); }
-  .historia div { position: absolute; inset: 0 0 auto; padding-top: calc(var(--g) * 1.5); padding-bottom: 0; grid-template-columns: 30vw 1fr; column-gap: calc(65vw - var(--margen) - 30vw); }
-  .historia h2 { max-width: 8em; }
+  .producto:last-child:nth-child(odd) .fondo { display: block; }
+  .producto:last-child:nth-child(odd) .foto > img:last-child { object-fit: contain; }
 }
