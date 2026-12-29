@@ -162,6 +162,15 @@ fieldset input:focus-visible + span { outline: 3px solid var(--algarrobo); outli
 .vacio img { width: 200px; }
 #pie-carrito .total span { max-width: 20ch; }
 
+.bombillas { list-style: none; }
+.bombillas li { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 16px; padding: 8px 0; }
+.bombillas .foto { width: 72px; height: 72px; aspect-ratio: 1; border-radius: 12px; }
+.bombillas h4 { font-size: 16px; line-height: 20px; }
+.bombillas .precio { font-size: 17px; line-height: 24px; }
+#falta-bombilla { padding: 16px; margin-top: 16px; border-radius: 12px; background: var(--crema); }
+.listo { color: var(--suave); padding: 8px 0 16px; }
+.envio { color: var(--suave); font-size: 15px; line-height: 20px; text-align: center; }
+
 @media (min-width: 760px) {
   .ronda { grid-template-columns: repeat(4, 1fr); }
   .ronda img { aspect-ratio: 1; }

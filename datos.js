@@ -4,6 +4,8 @@ const CONFIG = {
   // Apps Script de solo lectura. Si no responde, se usan los datos guardados más abajo.
   planilla: 'https://script.google.com/macros/s/AKfycbwBgUDGeCmJeZ0cb92tEFF_CrW-uvgfQAxbt1hJYd1xEkz__B4vwib0tN5tyQkxqDvW3w/exec',
   whatsapp: '5492613005553',
+  // Apps Script que cuenta las visitas. Vacío: no cuenta nada.
+  visitas: '',
   grabado: 10000,
   // Desde esta cantidad de mates el carrito pide presupuesto en vez de mostrar un total.
   muchos: 10,
@@ -30,6 +32,7 @@ const TIPOS = [
 // "plural": cómo se nombra en el mensaje cuando piden más de uno. "fem": la bombilla, la yerba.
 // "grabable": los mates de virola chata (la máquina graba desde arriba) y el termo.
 // "foco": qué parte de una foto vertical se ve en la tarjeta. Al tocarla se ve entera.
+// "conBombilla": ya viene con una, así que no se le ofrece otra.
 // "opcion": lo que elige el cliente. "antes" es lo que va delante del valor en el mensaje.
 const color = (...valores) => ({ nombre: 'Color', antes: 'color ', valores });
 const FICHAS = [
@@ -42,7 +45,7 @@ const FICHAS = [
   { planilla: ['Torpedo Algarrobo (liso)'], nombre: 'Torpedo de algarrobo', plural: 'torpedos de algarrobo', detalle: 'Madera, virola lisa', foto: 'torpedo-algarrobo' },
   { planilla: ['Torpedo Calabaza'], nombre: 'Torpedo de calabaza', plural: 'torpedos de calabaza', detalle: 'Bordó o negro', foto: 'torpedo-calabaza', opcion: color('Bordó', 'Negro') },
   { planilla: ['Torpedo chico'], nombre: 'Torpedo chico', plural: 'torpedos chicos', detalle: '' },
-  { planilla: ['Mate Pampa'], nombre: 'Mate Pampa', plural: 'mates Pampa', detalle: 'Viene con bombilla. Varios colores', foto: 'pampa', opcion: color('Turquesa', 'Verde oliva', 'Lila') },
+  { planilla: ['Mate Pampa'], conBombilla: true, nombre: 'Mate Pampa', plural: 'mates Pampa', detalle: 'Viene con bombilla. Varios colores', foto: 'pampa', opcion: color('Turquesa', 'Verde oliva', 'Lila') },
   { planilla: ['Mate perita algarrobo grande'], foto: 'perita', foco: '50% 72%', nombre: 'Perita de algarrobo', plural: 'peritas de algarrobo', fem: true, detalle: 'Madera barnizada' },
   { planilla: ['Bombilla Pico de Loro'], nombre: 'Bombilla pico de loro', plural: 'bombillas pico de loro', fem: true, detalle: 'Acero, corta de 16 cm', foto: 'pico-de-loro' },
   { planilla: ['Bombilla pico de loro trenzada (cincelada)'], foto: 'pico-de-loro-trenzada', foco: '50% 90%', nombre: 'Pico de loro trenzada', enMensaje: 'bombilla pico de loro trenzada', plural: 'bombillas pico de loro trenzadas', fem: true, detalle: 'Plateada, cincelada' },

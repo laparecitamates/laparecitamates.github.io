@@ -52,6 +52,23 @@ const esMate = (p) => p.seccion === 'mates';
 const tieneOpciones = (p) => Boolean(p.grabable) || Boolean(p.opcion);
 const enCarrito = (id) => carrito.reduce((t, l) => t + (l.id === id ? l.cantidad : 0), 0);
 
+// ---------- Visitas ----------
+
+// Cuenta cada cosa una vez por día y por celular, sin guardar quién es.
+// Entrando una vez con "?equipo" al final del link, ese celular deja de contar.
+if (new URLSearchParams(location.search).has('equipo')) guardar('equipo', true);
+function contar(que, producto = '') {
+  if (!CONFIG.visitas || leer('equipo')) return;
+  const dia = new Date().toLocaleDateString('es-AR');
+  let hoy = leer('contado');
+  if (hoy?.dia !== dia || !Array.isArray(hoy.cosas)) hoy = { dia, cosas: [] };
+  const cosa = `${que}|${producto}`;
+  if (hoy.cosas.includes(cosa)) return;
+  hoy.cosas.push(cosa);
+  guardar('contado', hoy);
+  navigator.sendBeacon?.(CONFIG.visitas, JSON.stringify({ que, producto }));
+}
+
 // ---------- Mensajes de WhatsApp ----------
 
 const minuscula = (t) => t[0].toLowerCase() + t.slice(1);
@@ -191,6 +208,7 @@ function abrirFicha(id, linea = -1) {
   $('frase').value = ficha.frase;
   $('ficha-form').classList.toggle('no-hay', !p.hay || !p.precio);
   pintarFicha();
+  if (linea < 0) contar('miró', p.nombre);
   if (!$('ficha').open) $('ficha').showModal();
   $('ficha-form').scrollTop = 0; $('ficha').scrollTop = 0;
 }
@@ -226,8 +244,31 @@ function sumar({ linea = -1, ...nueva }) {
   if (misma) misma.cantidad = Math.min(99, misma.cantidad + nueva.cantidad);
   else carrito.splice(linea >= 0 ? linea : carrito.length, 0, nueva);
   nota = '';
+  contar('añadió', buscar(nueva.id).nombre);
   pintarCarrito();
   $('anuncio').textContent = `Listo. Llevás ${unidades()} en el carrito.`;
+}
+
+// Si lleva un mate y ninguna bombilla, se la ofrece: una vez al añadir el mate, y siempre en el carrito.
+const bombillas = () => productos.filter((p) => p.seccion === 'bombillas' && p.hay && p.precio);
+const faltaBombilla = () => {
+  const suyos = carrito.map((l) => buscar(l.id));
+  return !sonMuchos() && bombillas().length > 0 && suyos.some((p) => esMate(p) && !p.conBombilla) && !suyos.some((p) => p.seccion === 'bombillas');
+};
+function pintarBombillas(lista) {
+  lista.replaceChildren(...bombillas().map((p) => {
+    const b = crear('button', { className: 'boton', type: 'button', 'aria-label': `Añadir ${p.nombre}` }, 'Añadir');
+    b.dataset.bombilla = p.id;
+    return crear('li', {}, imagen(p, 'foto'), crear('div', {}, crear('h4', {}, p.nombre), crear('b', { className: 'precio' }, pesos(p.precio))), b);
+  }));
+}
+let sugerida = false;
+function sugerirBombilla(id) {
+  const p = buscar(id);
+  if (sugerida || !esMate(p) || p.conBombilla || !faltaBombilla()) return;
+  sugerida = true;
+  pintarBombillas($('sugerir').querySelector('.bombillas'));
+  $('sugerir').showModal();
 }
 
 function pintarLinea(l, i, muchos) {
@@ -255,6 +296,8 @@ function pintarCarrito() {
   document.body.classList.toggle('con-barra', n > 0);
   $('abrir-carrito').replaceChildren(crear('span', {}, `Ver carrito (${n})`), crear('b', {}, muchos ? 'Presupuesto' : pesos(total())));
   $('lineas').replaceChildren(...carrito.map((l, i) => pintarLinea(l, i, muchos)));
+  $('falta-bombilla').hidden = !faltaBombilla();
+  pintarBombillas($('falta-bombilla').querySelector('.bombillas'));
   $('vacio').hidden = n > 0;
   $('pie-carrito').hidden = !n;
   const aviso = nota || (muchos ? 'Son unos cuantos mates. Te armamos un presupuesto por WhatsApp, y si los querés con un logo, contanos ahí.' : '');
@@ -320,8 +363,20 @@ $('catalogo').addEventListener('click', (e) => {
   if (!b) return;
   const id = b.dataset.sumar || b.dataset.ver;
   if (b.dataset.ver || tieneOpciones(buscar(id))) abrirFicha(id);
-  else sumar({ id, opcion: '', grabado: false, frase: '', cantidad: 1 });
+  else {
+    sumar({ id, opcion: '', grabado: false, frase: '', cantidad: 1 });
+    sugerirBombilla(id);
+  }
 });
+for (const c of [$('sugerir'), $('falta-bombilla')]) {
+  c.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-bombilla]');
+    if (!b) return;
+    sumar({ id: b.dataset.bombilla, opcion: '', grabado: false, frase: '', cantidad: 1 });
+    if ($('sugerir').open) $('sugerir').close(); else $('carrito').querySelector('[data-cerrar]').focus();
+  });
+}
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="https://wa.me/"]')) contar('escribió'); });
 
 $('ficha-form').addEventListener('input', (e) => {
   if (e.target.name === 'opcion') ficha.opcion = e.target.value;
@@ -339,7 +394,7 @@ $('ficha-form').addEventListener('submit', (e) => {
   const editaba = ficha.linea >= 0;
   sumar({ ...ficha, frase: ficha.grabado ? ficha.frase.trim() : '' });
   $('ficha').close();
-  if (editaba) $('carrito').showModal();
+  if (editaba) $('carrito').showModal(); else sugerirBombilla(p.id);
 });
 
 $('lineas').addEventListener('click', (e) => {
@@ -357,7 +412,7 @@ $('lineas').addEventListener('click', (e) => {
   ($('lineas').querySelector(`[data-accion=${accion}][data-linea="${i}"]`) || $('carrito').querySelector('[data-cerrar]')).focus();
 });
 $('abrir-carrito').addEventListener('click', () => $('carrito').showModal());
-for (const d of [$('carrito'), $('ficha')]) {
+for (const d of [$('carrito'), $('ficha'), $('sugerir')]) {
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-cerrar]')) d.close(); });
 }
 addEventListener('scroll', marcarSeccion, { passive: true });
@@ -369,6 +424,7 @@ if (Array.isArray(previo)) {
   }));
 }
 const ultima = CONFIG.planilla && leer('planilla');
+contar('entró');
 usar(Array.isArray(ultima) && ultima.length ? ultima : COPIA);
 actualizar();
 }
