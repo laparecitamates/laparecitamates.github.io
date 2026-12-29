@@ -24,7 +24,6 @@ const FICHAS = [
   { planilla: ['Imperial Algarrobo'], nombre: 'Imperial de algarrobo', detalle: 'Virola con guarda labrada', foto: 'imperial-algarrobo' },
   { planilla: ['Imperial Calabaza'], nombre: 'Imperial de calabaza', detalle: 'Forrado en negro, con guarda', foto: 'imperial-calabaza' },
   { planilla: ['Camionero Algarrobo'], nombre: 'Camionero de algarrobo', detalle: 'Madera', foto: 'camionero-algarrobo' },
-  { planilla: ['Camionero Calabaza'], nombre: 'Camionero de calabaza', detalle: 'Forrado en negro', foto: 'camionero-calabaza' },
   { planilla: ['Camionero criollo cuero crudo'], nombre: 'Camionero criollo', detalle: 'Cuero crudo, fleje de alpaca' },
   { planilla: ['Torpedo Algarrobo (cincelado)'], nombre: 'Torpedo cincelado', detalle: 'Algarrobo, virola labrada', foto: 'torpedo-cincelado' },
   { planilla: ['Torpedo Algarrobo (liso)'], nombre: 'Torpedo de algarrobo', detalle: 'Madera, virola lisa', foto: 'torpedo-algarrobo' },
@@ -46,6 +45,9 @@ const FICHAS = [
   { planilla: ['Yerba CANARIAS tradicional 500g'], nombre: 'Canarias tradicional', detalle: '500 g', seccion: 'yerbas' },
   { planilla: ['Yerba Pindaré 500g'], nombre: 'Pindaré', detalle: '500 g', seccion: 'yerbas' },
 ];
+
+// Filas de la planilla que no se muestran en la página, aunque tengan stock.
+const OCULTOS = ['Camionero Calabaza'];
 
 // Copia de la planilla del 23/12/2026, por si no se puede leer en el momento.
 const COPIA = [
