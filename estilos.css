@@ -51,7 +51,7 @@ main { padding: var(--g) 0 calc(var(--g) * 3); }
 
 .grilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--calle); }
 .producto { display: flex; flex-direction: column; background: var(--papel); border-radius: 16px; overflow: hidden; }
-.foto { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.foto { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 div.foto { position: relative; overflow: hidden; background: #e0d2b9; }
 .foto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .foto > .fondo { display: none; filter: blur(16px); transform: scale(1.15); }
