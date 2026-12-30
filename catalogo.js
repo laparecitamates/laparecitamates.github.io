@@ -449,8 +449,10 @@ if (Array.isArray(previo)) {
     id: l.id, opcion: String(l.opcion || ''), grabado: Boolean(l.grabado), frase: String(l.frase || '').slice(0, 60), cantidad: Math.min(99, l.cantidad | 0),
   }));
 }
-const ultima = CONFIG.planilla && leer('planilla');
+const guardada = CONFIG.planilla && leer('planilla');
+// Lo guardado en el celular puede estar dañado: solo se usan las filas completas.
+const ultima = Array.isArray(guardada) ? guardada.filter((f) => f?.nombre && typeof f.precio === 'number') : [];
 contar('entró');
-usar(Array.isArray(ultima) && ultima.length ? ultima : COPIA);
+usar(ultima.length ? ultima : COPIA);
 actualizar();
 }

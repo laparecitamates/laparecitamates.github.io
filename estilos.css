@@ -201,3 +201,10 @@ fieldset input:focus-visible + span { outline: 3px solid var(--algarrobo); outli
   .producto:last-child:nth-child(odd) .fondo { display: block; }
   .producto:last-child:nth-child(odd) .foto > img:last-child { object-fit: contain; }
 }
+
+/* Celulares angostos: que los nombres largos entren en la tarjeta. */
+@media (max-width: 379px) {
+  .datos { padding: 12px 12px 0; }
+  .acciones { padding: 12px; }
+  .datos h3, .datos h4 { font-size: 15px; line-height: 22px; overflow-wrap: anywhere; }
+}
