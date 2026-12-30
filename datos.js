@@ -38,7 +38,7 @@ const TIPOS = [
 const color = (...valores) => ({ nombre: 'Color', antes: 'color ', valores });
 const FICHAS = [
   { planilla: ['Imperial Algarrobo'], grabable: true, nombre: 'Imperial de algarrobo', plural: 'imperiales de algarrobo', detalle: 'Virola con guarda labrada', foto: 'imperial-algarrobo' },
-  { planilla: ['Imperial Calabaza'], nombre: 'Imperial de calabaza', plural: 'imperiales de calabaza', detalle: 'Forrado en negro, con guarda', foto: 'imperial-calabaza' },
+  { planilla: ['Imperial Calabaza'], grabable: true, nombre: 'Imperial de calabaza', plural: 'imperiales de calabaza', detalle: 'Forrado en negro, con guarda', foto: 'imperial-calabaza' },
   { planilla: ['Camionero Algarrobo'], grabable: true, nombre: 'Camionero de algarrobo', plural: 'camioneros de algarrobo', detalle: 'Madera', foto: 'camionero-algarrobo' },
   { planilla: ['Camionero Calabaza'], grabable: true, nombre: 'Camionero de calabaza', plural: 'camioneros de calabaza', detalle: 'Forrado en negro', foto: 'camionero-calabaza' },
   { planilla: ['Camionero criollo cuero crudo'], foto: 'camionero-criollo', entera: true, nombre: 'Camionero criollo', plural: 'camioneros criollos', detalle: 'Cuero crudo, fleje de alpaca' },
