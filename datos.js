@@ -45,7 +45,6 @@ const FICHAS = [
   { planilla: ['Torpedo Algarrobo (cincelado)'], nombre: 'Torpedo cincelado', plural: 'torpedos cincelados', detalle: 'Algarrobo, virola labrada', foto: 'torpedo-cincelado' },
   { planilla: ['Torpedo Algarrobo (liso)'], nombre: 'Torpedo de algarrobo', plural: 'torpedos de algarrobo', detalle: 'Madera, virola lisa', foto: 'torpedo-algarrobo' },
   { planilla: ['Torpedo Calabaza'], nombre: 'Torpedo de calabaza', plural: 'torpedos de calabaza', detalle: 'Bordó o negro', foto: 'torpedo-calabaza', opcion: color('Bordó', 'Negro') },
-  { planilla: ['Torpedo chico'], nombre: 'Torpedo chico', plural: 'torpedos chicos', detalle: '' },
   { planilla: ['Mate Pampa'], conBombilla: true, nombre: 'Mate Pampa', plural: 'mates Pampa', detalle: 'Viene con bombilla. Varios colores', foto: 'pampa', opcion: color('Turquesa', 'Verde oliva', 'Lila') },
   { planilla: ['Mate perita algarrobo grande'], foto: 'perita', foco: '50% 72%', nombre: 'Perita de algarrobo', plural: 'peritas de algarrobo', fem: true, detalle: 'Madera barnizada' },
   { planilla: ['Bombilla Pico de Loro'], nombre: 'Bombilla pico de loro', plural: 'bombillas pico de loro', fem: true, detalle: 'Acero, corta de 16 cm', foto: 'pico-de-loro' },
@@ -63,11 +62,14 @@ const FICHAS = [
   { planilla: ['Yerba Pindaré 500g'], foto: 'yerba-pindare', nombre: 'Pindaré', enMensaje: 'yerba Pindaré', plural: 'yerbas Pindaré', fem: true, detalle: '500 g' },
 ];
 
+// Filas de la planilla que no se muestran en la página, aunque tengan stock.
+const OCULTOS = ['Torpedo chico'];
+
 // Copia de la planilla del 26/12/2026, por si no se puede leer en el momento.
 const COPIA = [
   ['Imperial Calabaza', 42000, true], ['Imperial Algarrobo', 33500, true], ['Camionero Calabaza', 26000, true],
   ['Camionero Algarrobo', 26000, true], ['Camionero criollo cuero crudo', 25000, true], ['Torpedo Calabaza', 26000, true],
-  ['Torpedo Algarrobo (liso)', 25000, true], ['Torpedo Algarrobo (cincelado)', 30000, true], ['Torpedo chico', 22000, false],
+  ['Torpedo Algarrobo (liso)', 25000, true], ['Torpedo Algarrobo (cincelado)', 30000, true],
   ['Mate Pampa', 18000, true], ['Mate perita algarrobo grande', 11000, true], ['Bombilla Pico de Loro', 8000, true],
   ['Bombilla pico de loro trenzada (cincelada)', 9000, true], ['Bombillas Chatas', 5000, true], ['Termos', 32000, true],
   ['Canasta Matera', 15000, true], ['Canasta para el Auto', 12000, true], ['Despolvilladores', 10000, true],

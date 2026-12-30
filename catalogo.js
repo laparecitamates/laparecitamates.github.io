@@ -43,6 +43,7 @@ function ubicar(nombre) {
 // Une las filas de la planilla con las fotos y textos de datos.js.
 function armar(filas) {
   const pendientes = new Map(filas.map((f) => [clave(f.nombre), f]));
+  for (const n of OCULTOS) pendientes.delete(clave(n));
   const lista = [];
   for (const ficha of FICHAS) {
     const suyas = ficha.planilla.map(clave).filter((n) => pendientes.has(n)).map((n) => {
@@ -75,7 +76,8 @@ function contar(que, producto = '') {
   if (hoy.cosas.includes(cosa)) return;
   hoy.cosas.push(cosa);
   guardar('contado', hoy);
-  navigator.sendBeacon?.(CONFIG.visitas, JSON.stringify({ que, producto }));
+  // Con fetch y no sendBeacon, porque Brave lo bloquea. "keepalive" lo termina aunque se vaya a WhatsApp.
+  fetch(CONFIG.visitas, { method: 'POST', body: JSON.stringify({ que, producto }), keepalive: true, credentials: 'omit' }).catch(() => {});
 }
 
 // ---------- Mensajes de WhatsApp ----------
