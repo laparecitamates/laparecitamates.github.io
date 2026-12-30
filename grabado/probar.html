@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Probá tu grabado · La Parecita Mates</title>
+<meta name="claude:search" content="Probador en 3D para ver un nombre grabado en un mate o termo. Se elige el modelo, una de diez letras y un adorno, se gira con el dedo y se pide por WhatsApp. Fondo crema, madera y metal.">
+<meta name="description" content="Escribí un nombre, elegí la letra y mirá cómo queda grabado en tu mate.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Probá tu grabado en 3D">
+<meta property="og:description" content="Escribí un nombre, elegí la letra y mirá cómo queda en tu mate.">
+<meta property="og:image" content="https://laparecitamates.github.io/grabado/compartir.jpg">
+<meta property="og:url" content="https://laparecitamates.github.io/grabado/probar.html">
+<link rel="canonical" href="https://laparecitamates.github.io/grabado/probar.html">
+<link rel="icon" href="../icono.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body class="publico">
+<div id="escena">
+  <header><h1>Probá tu grabado</h1><p id="producto"></p></header>
+  <p id="aviso">Cebando el mate en 3D…</p>
+  <div class="vistas"><button id="arriba" type="button">Ver el grabado</button><button id="girar" type="button" aria-pressed="false">Girar solo</button></div>
+</div>
+<main>
+  <section>
+    <label>Nombre o frase<input type="text" id="texto" maxlength="40" value="Martina" autocomplete="off" enterkeyhint="done"></label>
+    <div><p class="nota" id="rotuloLetra">Elegí la letra</p><div id="letras" role="group" aria-labelledby="rotuloLetra"></div><input type="hidden" id="letra" value="serif"></div>
+    <div class="par">
+      <label>Producto<select id="modelo"><option value="camionero-algarrobo">Camionero de algarrobo</option><option value="camionero-calabaza">Camionero de calabaza</option><option value="imperial-algarrobo">Imperial de algarrobo</option><option value="imperial-calabaza">Imperial de calabaza</option><option value="termo">Termo media manija</option></select></label>
+      <label>Adorno<select id="adorno"><option value="">Ninguno</option><option value="laureles">Laureles</option><option value="flores" selected>Flores</option><option value="corazones">Corazones</option><option value="estrellas">Estrellas</option></select></label>
+    </div>
+    <p class="nota">¿Querés un logo? Mandanos la imagen por WhatsApp. Esto es una referencia: el grabado real puede variar un poco.</p>
+    <a class="volver" href="../">Volver al catálogo</a>
+  </section>
+  <div class="pedir"><a class="archivo fuerte" id="pedir" target="_blank" rel="noopener" href="https://wa.me/5492613005553">Pedirlo por WhatsApp</a></div>
+</main>
+<script src="three-0.159.min.js"></script>
+<script src="fflate-0.8.2.js"></script>
+<script src="probador.js"></script>
+</body>
+</html>

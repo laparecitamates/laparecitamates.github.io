@@ -49,6 +49,37 @@ const linea = (id, extra) => ({ id, opcion: '', grabado: false, frase: '', canti
 const conCarrito = (lineas) => `if (!localStorage.carrito2) localStorage.carrito2 = ${JSON.stringify(JSON.stringify(lineas))};`;
 
 const CASOS = {
+  'la lupita encuentra aunque esté mal escrito y abre el producto': [async (p, responder) => {
+    await responder(stock());
+    await p.click('#abrir-buscador');
+    const nombres = () => p.$$eval('#resultados button', (l) => l.map((b) => b.dataset.producto || 'pregunta'));
+    igual((await nombres()).length, 8, 'sin escribir, todos');
+    await p.fill('#buscar', 'bombiyas');
+    igual((await nombres())[0], 'bombilla pico de loro', 'mal escrito');
+    await p.fill('#buscar', 'bicicleta');
+    igual(await p.locator('#resultados a').count(), 1, 'sin resultados ofrece WhatsApp');
+    await p.fill('#buscar', 'Yerba Baldo'); await p.click('#resultados button');
+    igual(await p.textContent('#ficha-nombre'), 'Baldo', 'abre la ficha');
+    await p.click('#ficha .cerrar'); await p.waitForTimeout(200);
+    igual(await p.locator('dialog[open]').count(), 0, 'todo cerrado');
+  }],
+  'la lupita lleva a cómo curar el mate': [async (p, responder) => {
+    await responder(stock());
+    await p.click('#abrir-buscador');
+    await p.fill('#buscar', 'como curar'); await p.click('#resultados .duda'); await p.waitForTimeout(1500);
+    const y = await p.$eval('#curar', (e) => e.getBoundingClientRect().top);
+    if (y < 0 || y > 300) throw new Error('no bajó hasta la pregunta: ' + y);
+  }],
+  'la ficha lleva el nombre al probador en 3D': [async (p, responder) => {
+    await responder(stock());
+    await p.click('[data-sumar="imperial calabaza"]');
+    await p.check('#quiere-grabado'); await p.fill('#frase', 'José');
+    await p.click('#probar'); await p.waitForSelector('#aviso', { state: 'hidden', timeout: 15000 });
+    igual([await p.inputValue('#texto'), await p.inputValue('#modelo')], ['José', 'imperial-calabaza'], 'probador');
+    await p.click('#letras [value=firma]');
+    const m = decodeURIComponent(await p.getAttribute('#pedir', 'href'));
+    if (!m.includes('letra 8 (Firma)') || !m.includes('/grabado/#')) throw new Error(m);
+  }],
   'pedir un mate grabado arma el mensaje y el total': [async (p, responder) => {
     await responder(stock());
     await p.click('[data-sumar="imperial calabaza"]');

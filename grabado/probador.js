@@ -8,9 +8,18 @@ const LETRAS = {
   fraunces: '600 {}px Fraunces,Georgia,serif',
   sans: '600 {}px "DM Sans",system-ui,sans-serif',
   cursiva: 'italic 700 {}px Pagella,Georgia,serif',
+  // Las de abajo están en letras/. El orden no se cambia: los links ya mandados guardan el número.
+  cartel: '{}px "Londrina Solid",sans-serif', redonda: '{}px Fredoka,sans-serif', fuerte: '{}px "Abril Fatface",serif',
+  simple: '{}px Itim,sans-serif', elegante: '{}px "Great Vibes",cursive', pluma: '{}px Charm,cursive',
+  firma: '{}px Sacramento,cursive', manuscrita: '{}px Courgette,cursive', fina: '{}px "Amatic SC",sans-serif',
 };
+// Las 10 que se ofrecen, en el orden en que se muestran. "fraunces", "sans" y "cursiva" quedan para los links viejos.
+const OFRECIDAS = [['serif', 'Clásica'], ['cartel', 'Cartel'], ['redonda', 'Redonda'], ['fuerte', 'Fuerte'], ['simple', 'Simple'],
+  ['elegante', 'Elegante'], ['pluma', 'Pluma'], ['firma', 'Firma'], ['manuscrita', 'Manuscrita'], ['fina', 'Fina']];
+// Cuánto agrandar cada una para que todas ocupen parecido en la virola, y a qué altura apoya.
+const AJUSTE = { elegante: [1.25, 0.27], firma: [1.35, 0.25], fina: [1.25, 0.36], pluma: [1.05, 0.28], cartel: [1.08, 0.36] };
 const ADORNOS = ['', 'laureles', 'flores', 'corazones', 'estrellas'];
-const EDITOR = !!$('texto');
+const EDITOR = !!$('archivo'), PUBLICO = !EDITOR && !!$('texto'); // editor: el nuestro. público: el que usa cualquiera desde el catálogo
 // Página donde el cliente abre el link. PUBLICADA pasa a true cuando esté subida.
 const SITIO = 'https://laparecitamates.github.io/grabado/';
 const PUBLICADA = true;
@@ -27,6 +36,8 @@ const MODELOS = {
     cuerpo: [[0.87, -0.6], [0.905, -0.7], [0.94, -0.85], [0.95, -1.02], [0.92, -1.2], [0.84, -1.42], [0.72, -1.62], [0.6, -1.78], [0.55, -1.88], [0.54, -1.95]] },
   'camionero-calabaza': { nombre: 'Camionero de calabaza', boca: 0.64, piso: -2.2, material: 'cuero', patas: true, cuerpo: CALABAZA },
   termo: { nombre: 'Termo media manija', termo: true, piso: -2.05 },
+  'imperial-calabaza': { nombre: 'Imperial de calabaza', boca: 0.66, piso: -2, material: 'cuero', guarda: [0.93, -0.12, -0.6], greca: true,
+    cuerpo: [[0.9, -0.55], [0.95, -0.68], [0.99, -0.9], [0.98, -1.12], [0.9, -1.38], [0.76, -1.62], [0.6, -1.8], [0.54, -1.9], [0.53, -2]] },
 };
 const modelo = () => MODELOS[D.modelo];
 const CAIDA = 0.05, CANTO = 0.09; // virola: cuánto baja hacia afuera y alto del canto
@@ -125,6 +136,16 @@ function hacerMate(m) {
       for (const [color, corre, grueso] of [[linea, 0, 9], [luz, -3, 3]]) {
         x.strokeStyle = color; x.lineWidth = grueso;
         x.save(); x.translate(0, corre);
+        if (m.greca) {
+          // rombos y grecas, como la guarda del imperial de calabaza
+          x.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const a = i * 128;
+            for (const t of [96, 58]) { x.moveTo(a + 64 - t * 0.62, 128); x.lineTo(a + 64, 128 - t); x.lineTo(a + 64 + t * 0.62, 128); x.lineTo(a + 64, 128 + t); x.closePath(); }
+            for (const v of [-1, 1]) { x.moveTo(a - 30, 128 + v * 96); x.lineTo(a, 128 + v * 52); x.lineTo(a + 30, 128 + v * 96); }
+          }
+          x.moveTo(0, 14); x.lineTo(1024, 14); x.moveTo(0, 242); x.lineTo(1024, 242); x.stroke(); x.restore(); continue;
+        }
         x.beginPath(); for (let i = -10; i <= 1034; i += 6) x.lineTo(i, 128 + 46 * Math.sin(i / 1024 * Math.PI * 4)); x.stroke();
         for (let i = 0; i < 4; i++) {
           const cx = 128 + i * 256, s = i % 2 ? -1 : 1, cy = 128 - s * 40;
@@ -298,6 +319,8 @@ let procesado = null;
 const procesar = () => { procesado = logo ? aGrabado(logo) : null; };
 
 function escribir(texto, ang, tam, quien) {
+  const [agrandar, apoyo] = AJUSTE[D.letra] || [1, 0.34];
+  tam *= agrandar;
   const poner = () => { g.font = LETRAS[D.letra].replace('{}', tam); };
   poner();
   const largo = () => g.measureText(texto).width;
@@ -307,7 +330,7 @@ function escribir(texto, ang, tam, quien) {
   g.fillStyle = TINTA; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   [...texto].reduce((antes, l) => {
     const centro = g.measureText(antes + l).width - g.measureText(l).width / 2 - total / 2;
-    parar(ang, centro, quien, () => g.fillText(l, 0, tam * 0.34)); // 0.34 centra la letra en la cara
+    parar(ang, centro, quien, () => g.fillText(l, 0, tam * apoyo)); // centra la letra en la cara
     return antes + l;
   }, '');
   return total / 2;
@@ -469,8 +492,27 @@ function abrirLink(s) {
   y.putImageData(e, 0, 0);
   procesado = { c: G, x: 0, y: 0, w: W, h: H };
 }
-const LISTAS_DE_LETRAS = ['600 40px Fraunces', '600 40px "DM Sans"', '700 40px Pagella', 'italic 700 40px Pagella'];
-const esperarLetras = () => Promise.all(LISTAS_DE_LETRAS.map((f) => document.fonts.load(f, 'aá'))).catch(() => {});
+const esperarLetras = () => document.fonts.load(LETRAS[D.letra].replace('{}', 40), 'aá').catch(() => {});
+
+// Botones con cada letra, escritos con lo que se va a grabar. La elegida queda en el campo oculto "letra".
+function armarLetras() {
+  const caja = $('letras');
+  const marcar = () => {
+    const t = D.texto.trim() || 'Tu nombre';
+    for (const b of caja.children) { b.setAttribute('aria-pressed', b.value === D.letra); b.firstChild.textContent = t; }
+  };
+  OFRECIDAS.forEach(([id, nombre], i) => {
+    const b = Object.assign(document.createElement('button'), { type: 'button', value: id });
+    const muestra = document.createElement('span'), pie = document.createElement('small');
+    muestra.style.font = LETRAS[id].replace('{}', Math.round(26 * (AJUSTE[id]?.[0] || 1)));
+    pie.textContent = `${i + 1}. ${nombre}`;
+    b.append(muestra, pie);
+    b.addEventListener('click', () => { $('letra').value = id; $('letra').dispatchEvent(new Event('input')); });
+    caja.append(b);
+  });
+  return marcar;
+}
+const numeroLetra = () => { const i = OFRECIDAS.findIndex(([id]) => id === D.letra); return i < 0 ? '' : `letra ${i + 1} (${OFRECIDAS[i][1]})`; };
 
 if (EDITOR) {
 // ---- Guardar foto y video ----
@@ -571,22 +613,24 @@ const rotulos = () => {
   $('rotuloTexto').textContent = $('rotuloLogo').textContent = t ? 'Más arriba o más abajo' : 'Lugar en la virola';
   $('rotuloTexto2').textContent = t ? 'Segundo texto' : 'Texto en la parte de abajo';
 };
+const marcarLetras = armarLetras();
 const cambiarModelo = () => { armarSiHay(); rotulos(); girarSolo(false); meta.giro = Math.round(vista.giro / (2 * Math.PI)) * 2 * Math.PI + 0.25; meta.alto = modelo().termo ? 0.2 : 0.88; };
 for (const c of CAMPOS) $(c).addEventListener('input', () => {
   leer(); $('linkCaja').hidden = true;
   if (c === 'fuerza' || c === 'invertir') procesar();
   if (c === 'modelo') cambiarModelo();
-  dibujar(); recordar();
+  marcarLetras(); dibujar(); recordar();
+  if (c === 'letra') esperarLetras().then(dibujar);
 });
 const EJEMPLOS = [
   ['Nombre y laureles', { texto: 'Luis', letra: 'serif', tamTexto: 100, adorno: 'laureles' }],
-  ['Nombre y flores', { texto: 'Martina', letra: 'cursiva', tamTexto: 100, adorno: 'flores' }],
-  ['Para los dos', { texto: 'Ana y Tomás', letra: 'fraunces', tamTexto: 90, adorno: 'corazones' }],
-  ['Familia', { texto: 'Familia Gómez', letra: 'serif', tamTexto: 95, adorno: 'estrellas' }],
+  ['Nombre y flores', { texto: 'Martina', letra: 'elegante', tamTexto: 100, adorno: 'flores' }],
+  ['Para los dos', { texto: 'Ana y Tomás', letra: 'manuscrita', tamTexto: 90, adorno: 'corazones' }],
+  ['Familia', { texto: 'Familia Gómez', letra: 'cartel', tamTexto: 95, adorno: 'estrellas' }],
 ];
 for (const [nombre, v] of EJEMPLOS) {
   const b = Object.assign(document.createElement('button'), { type: 'button', textContent: nombre });
-  b.addEventListener('click', () => { for (const c in v) $(c).value = v[c]; $('angTexto').value = 0; $('texto2').value = ''; leer(); dibujar(); recordar(); });
+  b.addEventListener('click', () => { for (const c in v) $(c).value = v[c]; $('angTexto').value = 0; $('texto2').value = ''; leer(); marcarLetras(); dibujar(); recordar(); esperarLetras().then(dibujar); });
   $('ejemplos').append(b);
 }
 function ponerLogo(img) {
@@ -625,7 +669,7 @@ $('link').addEventListener('focus', () => $('link').select());
   let g0 = null;
   try { g0 = JSON.parse(localStorage.getItem(CLAVE)); } catch {}
   if (g0?.campos) CAMPOS.forEach((c, i) => { if (g0.campos[i] === undefined) return; if (c === 'invertir') $(c).checked = g0.campos[i]; else $(c).value = g0.campos[i]; });
-  leer(); rotulos();
+  leer(); rotulos(); marcarLetras();
   await esperarLetras();
   try {
     if (g0 && !g0.conLogo) { conLogo = false; $('quitar').hidden = true; $('notaLogo').textContent = 'Sin logo. Cargá uno cuando quieras.'; }
@@ -634,6 +678,44 @@ $('link').addEventListener('focus', () => $('link').select());
   } catch {}
   aviso.hidden = true; armarSiHay(); if (modelo().termo) meta.alto = 0.2; dibujar(); medir();
 })();
+} else if (PUBLICO) {
+  // ---- Probador que usa cualquiera desde el catálogo ----
+  // Solo lo básico. Manda por WhatsApp lo elegido, con el link para verlo igual acá.
+  const SUYOS = ['modelo', 'texto', 'letra', 'adorno'], MIO = 'probador-publico-1';
+  const marcarLetras = armarLetras();
+  const pedido = () => {
+    const t = D.texto.trim(), adorno = D.adorno && $('adorno').selectedOptions[0].textContent.toLowerCase();
+    const que = [`${modelo().nombre}`, t && `que diga "${t}"`, t && numeroLetra(), adorno && `con ${adorno}`].filter(Boolean).join(', ');
+    return `¡Hola! Armé este grabado en el catálogo: ${que}.\n\nSe ve acá: ${hacerLink()}\n\n¿Me lo pueden hacer?`;
+  };
+  const refrescar = () => {
+    marcarLetras(); $('producto').textContent = modelo().nombre;
+    $('pedir').href = 'https://wa.me/5492613005553?text=' + encodeURIComponent(pedido());
+    dibujar();
+  };
+  for (const c of SUYOS) $(c).addEventListener('input', () => {
+    D[c] = $(c).value;
+    if (c === 'modelo') { armarSiHay(); girarSolo(false); meta.alto = modelo().termo ? 0.2 : 1.05; }
+    refrescar();
+    if (c === 'letra') esperarLetras().then(dibujar);
+    try { localStorage.setItem(MIO, JSON.stringify(Object.fromEntries(SUYOS.map((k) => [k, D[k]])))); } catch {}
+  });
+  (async () => {
+    let g0 = {};
+    try { g0 = JSON.parse(localStorage.getItem(MIO)) || {}; } catch {}
+    // Desde la ficha de un producto llega con el modelo y la frase puestos
+    const q = new URLSearchParams(location.search);
+    if (q.has('modelo')) g0.modelo = q.get('modelo');
+    if (q.get('texto')) g0.texto = q.get('texto');
+    const vale = { modelo: MODELOS, letra: LETRAS };
+    for (const c of SUYOS) {
+      const v = g0[c];
+      if (typeof v === 'string' && (vale[c] ? Object.hasOwn(vale[c], v) : c !== 'adorno' || ADORNOS.includes(v))) $(c).value = v.slice(0, 40);
+      D[c] = $(c).value;
+    }
+    await esperarLetras();
+    aviso.hidden = true; armarSiHay(); meta.alto = modelo().termo ? 0.2 : 1.05; meta.giro = modelo().termo ? 0.25 : 0; refrescar(); medir();
+  })();
 } else {
   // ---- Página del cliente ----
   const mostrar = async () => {

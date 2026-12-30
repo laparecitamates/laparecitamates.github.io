@@ -175,7 +175,7 @@ function pintar() {
   $('catalogo').replaceChildren(...nodos);
   if ($('secciones').dataset.lista !== usadas.map((s) => s.id).join()) {
     $('secciones').dataset.lista = usadas.map((s) => s.id).join();
-    $('secciones').replaceChildren(...[...usadas, { id: 'grabado', nombre: 'Grabado' }, { id: 'empresas', nombre: 'Empresas' }]
+    $('secciones').replaceChildren(...[...usadas, { id: 'grabado', nombre: 'Grabado' }, { id: 'empresas', nombre: 'Empresas' }, { id: 'preguntas', nombre: 'Preguntas' }]
       .map((s) => crear('a', { href: '#' + s.id }, s.nombre)));
   }
   marcarSeccion();
@@ -233,13 +233,69 @@ function pintarFicha() {
   const p = buscar(ficha.id);
   $('texto-grabado').textContent = `Lo quiero grabado (+${pesos(CONFIG.grabado)})`;
   $('ficha-precio').textContent = p.precio ? pesos(p.precio) : 'Consultanos';
-  $('que-grabar').hidden = !ficha.grabado;
+  $('que-grabar').hidden = $('probar').hidden = !ficha.grabado;
+  $('probar').href = 'grabado/probar.html?' + new URLSearchParams({ modelo: p.en3d || '', texto: ficha.frase.trim().slice(0, 40) });
   $('cantidad').textContent = ficha.cantidad;
   $('menos').disabled = ficha.cantidad <= 1;
   $('guardar').textContent = `${ficha.linea >= 0 ? 'Guardar' : 'Añadir'} · ${pesos(subtotal(ficha))}`;
   $('preguntar').href = wa(p.hay ? mensajePregunta(p, ficha) : `¡Hola! Vi en el catálogo que ${conArticulo(p)} está sin stock. ¿Vuelve a entrar?`);
   $('preguntar').textContent = p.hay ? 'Preguntar' : '¿Cuándo vuelve?';
 }
+
+// ---------- Buscador ----------
+
+// Compara por cómo suena, para que "bombiya" o "calabasa" también encuentren.
+const sonido = (t) => clave(t).replace(/h/g, '').replace(/ll/g, 'y').replace(/v/g, 'b').replace(/z|c(?=[ei])/g, 's').replace(/qu|c|k/g, 'k').replace(/[^a-z0-9ñ ]/g, ' ');
+const VACIAS = new Set(['de', 'la', 'el', 'para', 'con', 'un', 'una', 'lo', 'los', 'las', 'mi', 'y', 'en', 'se', 'a', 'komo', 'ke']);
+const palabrasDe = (t) => sonido(t).split(' ').filter((x) => x && !VACIAS.has(x)).map((x) => (x.length > 3 ? x.replace(/s$/, '') : x));
+
+function encontrar(texto) {
+  const pedido = palabrasDe(texto);
+  if (!pedido.length) return { suyos: productos, preguntas: [] };
+  const todas = (donde) => { const t = ' ' + sonido(donde); return pedido.every((x) => t.includes(' ' + x)); };
+  const enNombre = productos.filter((p) => todas(p.nombre));
+  const enResto = productos.filter((p) => !enNombre.includes(p) && todas([p.nombre, p.detalle, p.enMensaje, p.seccion, p.tipo, ...(p.planilla || []), ...(p.opcion?.valores || []), p.grabable ? 'grabado grabar grabable' : ''].join(' ')));
+  const preguntas = [...document.querySelectorAll('#preguntas details')].filter((d) => todas(`${d.textContent} ${d.dataset.buscar || ''}`));
+  return { suyos: [...enNombre, ...enResto], preguntas };
+}
+
+function pintarBusqueda() {
+  const texto = $('buscar').value.trim();
+  const { suyos, preguntas } = encontrar(texto);
+  const filas = suyos.map((p) => {
+    const b = crear('button', { type: 'button' }, imagen(p, 'foto', true), crear('span', {}, crear('b', {}, p.nombre), p.hay ? p.detalle : 'Sin stock'), crear('b', { className: 'precio' }, p.precio ? pesos(p.precio) : ''));
+    b.dataset.producto = p.id;
+    return crear('li', { className: p.hay ? '' : 'agotado' }, b);
+  });
+  const dudas = preguntas.map((d) => {
+    const b = crear('button', { type: 'button', className: 'duda' }, d.querySelector('summary').textContent);
+    b.dataset.pregunta = [...document.querySelectorAll('#preguntas details')].indexOf(d);
+    return crear('li', {}, b);
+  });
+  $('resultados').replaceChildren(...filas, ...dudas);
+  const n = filas.length + dudas.length;
+  $('cuantos').textContent = !texto ? '' : n ? `${n} ${n === 1 ? 'resultado' : 'resultados'}` : `No encontramos “${texto}”`;
+  if (!n) $('resultados').append(crear('li', {}, enlaceWa({ className: 'boton' }, 'Preguntar por WhatsApp', `¡Hola! Busqué "${texto}" en el catálogo y no lo encontré. ¿Tienen?`)));
+}
+
+$('abrir-buscador').addEventListener('click', () => {
+  $('buscar').value = '';
+  pintarBusqueda();
+  abrir($('buscador'));
+  $('buscar').focus();
+});
+$('buscar').addEventListener('input', () => { pintarBusqueda(); $('resultados').scrollTop = 0; });
+$('buscar').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('buscar').blur(); }); // esconde el teclado
+$('resultados').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  $('buscador').close();
+  if (b.dataset.producto) { abrirFicha(b.dataset.producto); return; }
+  const d = document.querySelectorAll('#preguntas details')[b.dataset.pregunta];
+  d.open = true;
+  // Al cerrar la ventana el navegador vuelve un paso atrás: recién después se baja hasta la pregunta.
+  addEventListener('popstate', () => setTimeout(() => { d.scrollIntoView(); d.querySelector('summary').focus({ preventScroll: true }); }, 60), { once: true });
+});
 
 // ---------- Carrito ----------
 
@@ -350,12 +406,18 @@ function usar(filas) {
   limpiarCarrito();
   pintar();
   pintarCarrito();
+  if ($('buscador').open) pintarBusqueda();
   if (!abierta) return;
   // Con la ficha abierta pudo cambiar el precio, el stock o el lugar de esa línea en el carrito.
   ficha.linea = carrito.indexOf(editada);
   const p = buscar(ficha.id);
   if (!p) $('ficha').close();
   else if (p.hay !== antes.hay || p.precio !== antes.precio) llenarFicha(p);
+}
+
+function precioGrabado() {
+  $('precio-grabado').textContent = `+${pesos(CONFIG.grabado)} por pieza`;
+  for (const s of document.querySelectorAll('.valor-grabado')) s.textContent = pesos(CONFIG.grabado);
 }
 
 async function actualizar() {
@@ -369,7 +431,7 @@ async function actualizar() {
     if (!d.ok || !Array.isArray(d.productos) || !d.productos.length) throw new Error('respuesta');
     if (d.grabado) CONFIG.grabado = d.grabado;
     guardar('planilla', d.productos);
-    $('precio-grabado').textContent = `+${pesos(CONFIG.grabado)} por pieza`;
+    precioGrabado();
     if (JSON.stringify(armar(d.productos)) !== JSON.stringify(productos)) usar(d.productos); else pintarCarrito();
     $('aviso').hidden = true;
   } catch {
@@ -381,7 +443,7 @@ async function actualizar() {
 // ---------- Eventos ----------
 
 for (const a of document.querySelectorAll('[data-wa]')) Object.assign(a, { href: wa(a.dataset.wa), target: '_blank', rel: 'noopener' });
-$('precio-grabado').textContent = `+${pesos(CONFIG.grabado)} por pieza`;
+precioGrabado();
 
 $('catalogo').addEventListener('click', (e) => {
   const b = e.target.closest('[data-sumar], [data-ver]');
@@ -437,7 +499,7 @@ $('lineas').addEventListener('click', (e) => {
   ($('lineas').querySelector(`[data-accion=${accion}][data-linea="${i}"]`) || $('carrito').querySelector('[data-cerrar]')).focus();
 });
 $('abrir-carrito').addEventListener('click', () => abrir($('carrito')));
-for (const d of [$('carrito'), $('ficha'), $('sugerir')]) {
+for (const d of [$('carrito'), $('ficha'), $('sugerir'), $('buscador')]) {
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-cerrar]')) d.close(); });
   d.addEventListener('close', () => { if (history.state?.ventana && !document.querySelector('dialog[open]')) history.back(); });
 }

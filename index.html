@@ -45,7 +45,10 @@
   </div>
 </section>
 
-<nav id="secciones" aria-label="Secciones del catálogo"></nav>
+<div class="fija">
+  <button id="abrir-buscador" type="button" aria-label="Buscar en el catálogo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+  <nav id="secciones" aria-label="Secciones del catálogo"></nav>
+</div>
 
 <main>
   <div id="catalogo"></div>
@@ -59,7 +62,8 @@
       <p>Grabamos nombres, frases o logos. Consultanos por tu modelo de mate.</p>
       <p>Demora aproximadamente 5 días hábiles.</p>
       <p class="precio" id="precio-grabado"></p>
-      <a class="boton" href="#mates">Ver los mates</a>
+      <a class="boton" href="grabado/probar.html">Probar mi nombre en 3D</a>
+      <p class="chico">Escribís el nombre, elegís entre 10 letras y girás el mate con el dedo</p>
     </div>
   </section>
 </main>
@@ -78,6 +82,37 @@
         <div><dt>Coordinamos la entrega</dt><dd>Entregamos en Mendoza y hacemos envíos a otras provincias.</dd></div>
       </dl>
       <a class="boton claro" data-wa="¡Hola! Vi el catálogo y quiero hacer regalos para mi empresa. ¿Me pasan un presupuesto?">Pedir presupuesto</a>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="preguntas" aria-labelledby="titulo-preguntas">
+  <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+  <p class="frase">Lo que nos preguntan antes de cebar el primero</p>
+  <div class="columnas">
+    <div>
+      <h3>Cuidar tu mate</h3>
+      <details id="curar" data-buscar="curar curado curarlo preparar" open><summary>¿Cómo curo un mate de calabaza?</summary><div>
+        <p>Se cura antes de usarlo por primera vez. Lleva unas 72 horas.</p>
+        <ol>
+          <li>Llená el mate con yerba usada y dejalo reposar 24 horas.</li>
+          <li>Tirá esa yerba y dejalo vacío unos minutos.</li>
+          <li>Repetí lo mismo hasta completar tres veces.</li>
+          <li>Vacialo, dejalo secar bien y ya podés cebar.</li>
+        </ol></div></details>
+      <details data-buscar="limpiar lavar lavarlo limpieza"><summary>¿Cómo lo limpio después de usarlo?</summary><div><p>Sacá la yerba y no lo laves con agua. La que queda pegada en las paredes dejala secar y después la sacás.</p></div></details>
+      <details data-buscar="moho"><summary>¿Puedo dejarlo con la yerba puesta?</summary><div><p>Una vez curado, mejor que no. La humedad que queda adentro puede generar hongos y bacterias. Cuando termina la ronda, vacialo.</p></div></details>
+    </div>
+    <div>
+      <h3>Grabado</h3>
+      <details data-buscar="grabado personalizar personalizado letra"><summary>¿Qué se puede grabar?</summary><div><p>Nombres, frases y logos, en los imperiales, los camioneros y el termo. Suma <span class="valor-grabado"></span> por pieza.</p><p><a href="grabado/probar.html">Probá cómo queda el tuyo en 3D</a></p></div></details>
+      <details data-buscar="tarda tiempo"><summary>¿Cuánto demora el grabado?</summary><div><p>Aproximadamente 5 días hábiles.</p></div></details>
+      <h3>Compra y entrega</h3>
+      <details data-buscar="comprar encargar"><summary>¿Cómo hago el pedido?</summary><div><p>Añadí lo que te guste al carrito y tocá “Enviar pedido por WhatsApp”. Nos llega la lista armada y coordinamos por ahí el pago y la entrega.</p></div></details>
+      <details data-buscar="pago cuotas"><summary>¿Cómo puedo pagar?</summary><div><p>Efectivo, transferencia o tarjeta. Con débito o crédito hay un recargo del 20%.</p></div></details>
+      <details data-buscar="envio enviar mandan correo"><summary>¿Hacen envíos?</summary><div><p>Entregamos en Mendoza y hacemos envíos a otras provincias. El precio del envío consultalo por WhatsApp.</p></div></details>
+      <details data-buscar="local direccion donde estan"><summary>¿Puedo ver los mates antes de comprar?</summary><div><p>Sí, tenemos showroom en la Quinta Sección, con cita previa.</p></div></details>
+      <a class="boton borde" data-wa="¡Hola! Vi el catálogo y tengo una pregunta.">Tengo otra pregunta</a>
     </div>
   </div>
 </section>
@@ -112,6 +147,7 @@
       <div id="ficha-grabado">
         <label class="tilde"><input type="checkbox" id="quiere-grabado"><span id="texto-grabado"></span></label>
         <label id="que-grabar">¿Qué le grabamos?<input type="text" id="frase" maxlength="60" autocomplete="off" placeholder="Un nombre o una frase"><small>Si es un logo, mandalo después por WhatsApp. Demora aproximadamente 5 días hábiles</small></label>
+        <a id="probar" href="grabado/probar.html">Ver cómo queda en 3D</a>
       </div>
       <div class="contador"><span>Cantidad</span><button type="button" class="redondo" id="menos" aria-label="Uno menos">−</button><b id="cantidad" aria-live="polite">1</b><button type="button" class="redondo" id="mas" aria-label="Uno más">+</button></div>
     </div>
@@ -138,6 +174,14 @@
     <p class="listo">Tu mate ya está en el carrito.</p>
     <ul class="bombillas"></ul>
     <div class="pie"><button class="boton borde" data-cerrar>Seguir sin bombilla</button></div>
+  </div>
+</dialog>
+<dialog id="buscador" aria-labelledby="titulo-buscador">
+  <div class="hoja">
+    <div class="cabeza"><h2 id="titulo-buscador">Buscar</h2><button class="redondo" data-cerrar aria-label="Cerrar la búsqueda">×</button></div>
+    <input type="search" id="buscar" aria-label="Qué estás buscando" placeholder="Imperial, yerba, cómo curar…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autofocus>
+    <p id="cuantos" class="nota-chica" role="status"></p>
+    <ul id="resultados"></ul>
   </div>
 </dialog>
 <div id="anuncio" class="solo-lector" role="status"></div>

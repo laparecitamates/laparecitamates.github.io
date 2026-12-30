@@ -17,7 +17,7 @@
 <main>
   <section>
     <h2>Producto</h2>
-    <label>Modelo<select id="modelo"><option value="camionero-algarrobo">Camionero de algarrobo</option><option value="imperial-algarrobo">Imperial de algarrobo</option><option value="camionero-calabaza">Camionero de calabaza</option><option value="termo">Termo media manija</option></select></label>
+    <label>Modelo<select id="modelo"><option value="camionero-algarrobo">Camionero de algarrobo</option><option value="imperial-algarrobo">Imperial de algarrobo</option><option value="imperial-calabaza">Imperial de calabaza</option><option value="camionero-calabaza">Camionero de calabaza</option><option value="termo">Termo media manija</option></select></label>
   </section>
   <section>
     <h2>Empezar con un ejemplo</h2>
@@ -26,8 +26,8 @@
   <section>
     <h2>Texto</h2>
     <label>Nombre o frase<input type="text" id="texto" maxlength="40" value="Luis" autocomplete="off"></label>
+    <div><p class="nota" id="rotuloLetra">Letra</p><div id="letras" role="group" aria-labelledby="rotuloLetra"></div><input type="hidden" id="letra" value="serif"></div>
     <div class="par">
-      <label>Letra<select id="letra"><option value="serif">Clásica</option><option value="fraunces">Fraunces</option><option value="sans">Moderna</option><option value="cursiva">Inclinada</option></select></label>
       <label>Tamaño<input type="range" id="tamTexto" min="40" max="130" value="100"></label>
     </div>
     <div class="par">
