@@ -44,7 +44,7 @@ const FICHAS = [
   { planilla: ['Camionero criollo cuero crudo'], foto: 'camionero-criollo', entera: true, nombre: 'Camionero criollo', plural: 'camioneros criollos', detalle: 'Cuero crudo, fleje de alpaca' },
   { planilla: ['Torpedo Algarrobo (cincelado)'], nombre: 'Torpedo cincelado', plural: 'torpedos cincelados', detalle: 'Algarrobo, virola labrada', foto: 'torpedo-cincelado' },
   { planilla: ['Torpedo Algarrobo (liso)'], nombre: 'Torpedo de algarrobo', plural: 'torpedos de algarrobo', detalle: 'Madera, virola lisa', foto: 'torpedo-algarrobo' },
-  { planilla: ['Torpedo Calabaza'], nombre: 'Torpedo de calabaza', plural: 'torpedos de calabaza', detalle: 'Bordó o negro', foto: 'torpedo-calabaza', opcion: color('Bordó', 'Negro') },
+  { planilla: ['Torpedo Calabaza'], nombre: 'Torpedo de calabaza', enMensaje: 'torpedo de calabaza bordó', plural: 'torpedos de calabaza bordó', detalle: 'Forrado en bordó', foto: 'torpedo-calabaza' },
   { planilla: ['Mate Pampa'], conBombilla: true, nombre: 'Mate Pampa', plural: 'mates Pampa', detalle: 'Viene con bombilla. Varios colores', foto: 'pampa', opcion: color('Turquesa', 'Verde oliva', 'Lila') },
   { planilla: ['Mate perita algarrobo grande'], foto: 'perita', foco: '50% 72%', nombre: 'Perita de algarrobo', plural: 'peritas de algarrobo', fem: true, detalle: 'Madera barnizada' },
   { planilla: ['Bombilla Pico de Loro'], nombre: 'Bombilla pico de loro', plural: 'bombillas pico de loro', fem: true, detalle: 'Acero, corta de 16 cm', foto: 'pico-de-loro' },

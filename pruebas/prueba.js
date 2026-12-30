@@ -85,6 +85,11 @@ const CASOS = {
     await p.click('#abrir-carrito');
     igual(await p.textContent('#total'), 'A presupuestar', 'total');
   }, conCarrito([linea('imperial calabaza', { cantidad: 10 })])],
+  'un carrito guardado con un color que ya no existe no rompe la página': [async (p, responder) => {
+    await responder(stock());
+    await p.click('#abrir-carrito');
+    igual(await p.textContent('#total'), '$26.000', 'total');
+  }, conCarrito([linea('torpedo calabaza', { opcion: 'Negro' })])],
   'no falta ninguna foto': [async (p, responder) => {
     await responder(stock());
     for (const img of await p.locator('img').all()) await img.evaluate((i) => { i.loading = 'eager'; });

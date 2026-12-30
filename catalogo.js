@@ -333,6 +333,7 @@ function limpiarCarrito() {
     const p = buscar(l.id);
     if (p?.hay && p.precio) {
       if (!p.grabable) Object.assign(l, { grabado: false, frase: '' });
+      if (!p.opcion?.valores.includes(l.opcion)) l.opcion = '';
       return true;
     }
     if (p) fuera.push(p.nombre);
