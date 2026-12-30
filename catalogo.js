@@ -238,15 +238,9 @@ function pintarFicha() {
 
 // ---------- Carrito ----------
 
-const precioDe = (id, cantidad) => {
-  const p = buscar(id);
-  const packs = p.promo ? Math.floor(cantidad / p.promo.cada) : 0;
-  return packs * (p.promo?.precio || 0) + (cantidad - packs * (p.promo?.cada || 0)) * p.precio;
-};
 const extraGrabado = (l) => (l.grabado ? l.cantidad * CONFIG.grabado : 0);
-const subtotal = (l) => precioDe(l.id, l.cantidad) + extraGrabado(l);
-// La promo cuenta por producto, aunque elijan colores distintos.
-const total = () => [...new Set(carrito.map((l) => l.id))].reduce((t, id) => t + precioDe(id, enCarrito(id)), 0) + carrito.reduce((t, l) => t + extraGrabado(l), 0);
+const subtotal = (l) => buscar(l.id).precio * l.cantidad + extraGrabado(l);
+const total = () => carrito.reduce((t, l) => t + subtotal(l), 0);
 const unidades = () => carrito.reduce((t, l) => t + l.cantidad, 0);
 const igual = (a, b) => a.id === b.id && a.opcion === b.opcion && a.grabado === b.grabado && a.frase === b.frase;
 
@@ -315,9 +309,7 @@ function pintarCarrito() {
   const aviso = nota || (muchos ? 'Son unos cuantos mates. Te armamos un presupuesto por WhatsApp, y si los querés con un logo, contanos ahí.' : '');
   $('nota-carrito').hidden = !aviso;
   $('nota-carrito').textContent = aviso;
-  // Si la promo junta colores distintos, el total es menor que la suma de las líneas: se aclara.
-  const suma = carrito.reduce((t, l) => t + subtotal(l), 0);
-  $('total-texto').textContent = muchos ? 'Precio' : total() < suma ? 'Total con la promo 2 por $10.000' : 'Total';
+  $('total-texto').textContent = muchos ? 'Precio' : 'Total';
   $('total').textContent = muchos ? 'A presupuestar' : pesos(total());
   $('enviar').textContent = muchos ? 'Pedir presupuesto por WhatsApp' : 'Enviar pedido por WhatsApp';
   if (n) $('enviar').href = wa(mensajeCarrito());
