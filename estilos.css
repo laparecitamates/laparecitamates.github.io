@@ -228,20 +228,45 @@ fieldset input:focus-visible + span { outline: 3px solid var(--algarrobo); outli
 #resultados :focus-visible { outline-offset: -3px; }
 #resultados .boton { margin: 8px 0 16px; }
 
-/* Preguntas frecuentes */
+/* Preguntas frecuentes: el título manda y la respuesta se despliega */
 #preguntas { padding-top: calc(var(--g) * 2); scroll-margin-top: 33px; }
-.columnas { display: grid; gap: var(--g); }
-.columnas h3 { font-size: 20px; line-height: 28px; color: var(--algarrobo); padding-bottom: 8px; }
-.columnas details + h3 { padding-top: var(--g); }
-details { border-top: 1px solid var(--linea); scroll-margin-top: 81px; }
-summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 0; font-weight: 600; cursor: pointer; list-style: none; }
+.columnas { display: grid; gap: 8px; margin: 24px 0; align-items: start; }
+details { background: var(--papel); border-radius: 16px; scroll-margin-top: 81px; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 8px 16px; cursor: pointer; list-style: none; border-radius: 16px; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: '+'; flex: none; width: 24px; text-align: center; font-size: 26px; font-weight: 400; color: var(--algarrobo); }
+summary h3 { font-size: 20px; line-height: 28px; }
+summary::after { content: '+'; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--crema); display: grid; place-items: center; font-size: 24px; line-height: 1; color: var(--algarrobo); }
 [open] > summary::after { content: '−'; }
-details > div { display: grid; gap: 8px; padding-bottom: 16px; max-width: 60ch; }
-details ol { margin: 0; padding-left: 24px; display: grid; gap: 8px; }
-details li::marker { color: var(--algarrobo); font-weight: 700; }
-#preguntas .boton { margin-top: 24px; }
-.chico { color: var(--suave); font-size: 15px; line-height: 20px; }
-#probar { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
-@media (min-width: 760px) { .columnas { grid-template-columns: 1fr 1fr; gap: calc(var(--g) * 2); } #buscador { margin: 10dvh auto auto; border-radius: 24px; } #buscador .hoja { max-height: 80dvh; } }
+details > div { display: grid; gap: 8px; padding: 0 16px 20px; justify-items: start; }
+details ol { margin: 0; padding: 0; list-style: none; counter-reset: paso; display: grid; gap: 8px; }
+details li { counter-increment: paso; display: flex; align-items: center; gap: 12px; font-weight: 600; }
+details li::before { content: counter(paso); flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--algarrobo); color: #fff; }
+.truco { background: var(--crema); border-radius: 12px; padding: 12px 16px; margin-top: 8px; }
+.truco b { display: block; }
+
+/* Lo que se toca parece un botón: nada de texto subrayado */
+.marca a { padding: 0 16px; border-radius: 24px; box-shadow: inset 0 0 0 1px var(--algarrobo); font-weight: 600; text-decoration: none; }
+.tipos a { background: var(--papel); border-radius: 16px; overflow: hidden; text-align: center; }
+.tipos img { border-radius: 0; }
+.tipos b { margin: 12px 12px 0; min-height: 44px; padding: 8px 4px; display: grid; place-items: center; border-radius: 12px; background: var(--algarrobo); color: #fff; font: 600 16px/20px 'DM Sans', system-ui, sans-serif; text-decoration: none; }
+.tipos span { padding: 8px 8px 12px; }
+.enlaces { gap: 8px; }
+.enlace { min-height: 44px; padding: 0 14px; border-radius: 22px; box-shadow: inset 0 0 0 1px var(--linea); text-decoration: none; font-weight: 600; font-size: 15px; }
+#resultados .duda { text-decoration: none; display: flex; align-items: center; justify-content: space-between; }
+#resultados .duda::after { content: '›'; font-size: 28px; padding-right: 8px; }
+.grabable { align-self: start; margin-top: 8px; padding: 2px 10px; border-radius: 12px; background: var(--crema); }
+.datos .grabable { font-size: 14px; color: var(--algarrobo); }
+#probar { margin-bottom: 8px; }
+.contacto .boton { min-height: 56px; }
+
+/* Títulos con más peso */
+h2 { font-size: 36px; line-height: 40px; }
+.texto p, details p { font-size: 17px; }
+.banda dt { font: 400 20px/28px 'Alfa Slab', Rockwell, Georgia, serif; }
+
+/* Producto recortado, sobre fondo liso */
+div.foto.recorte { background: #e9ddc7; }
+.recorte > img { object-fit: contain; }
+@media (min-width: 760px) { h2 { font-size: 48px; line-height: 56px; } .columnas { grid-template-columns: 1fr 1fr; gap: 16px; } #preguntas > .boton { max-width: 320px; } #buscador { margin: 10dvh auto auto; border-radius: 24px; } #buscador .hoja { max-height: 80dvh; } }
+.hoja h2, footer h2 { font-size: 24px; line-height: 32px; }
+#catalogo .bloque > h2 + div { margin-top: 24px; }

@@ -120,9 +120,11 @@ const mensajePregunta = (p, l) => {
 
 // ---------- Catálogo ----------
 
+// Va el recorte, salvo en la ficha, que pide la foto común con 'foto'.
 // Con "entera" la foto se ve completa y lo que sobra del recuadro se llena con la misma foto desenfocada.
-function imagen(p, className, entera = p.entera) {
+function imagen(p, className, entera = p.entera && !p.recorte) {
   if (!p.foto) return crear('div', { className: className + ' sin-foto' }, crear('img', { src: 'fotos/isotipo.png', alt: '' }));
+  if (p.recorte && entera !== 'foto') return crear('div', { className: className + ' recorte' }, crear('img', { loading: 'lazy', src: `fotos/recortes/${p.foto}.webp`, alt: p.nombre }));
   const foto = (props) => crear('img', { loading: 'lazy', src: `fotos/${p.foto}.jpg`, ...props });
   return crear('div', { className: entera ? className + ' entera' : className },
     foto({ alt: '', className: 'fondo' }), foto({ alt: p.nombre, style: p.foco ? `object-position: ${p.foco}` : '' }));
@@ -161,11 +163,11 @@ function pintar() {
   const nodos = [];
   for (const s of usadas) {
     const suyos = productos.filter((p) => p.seccion === s.id);
-    const bloque = crear('section', { className: 'bloque', id: s.id }, crear('h2', {}, s.nombre), crear('p', { className: 'frase' }, s.frase));
+    const bloque = crear('section', { className: 'bloque', id: s.id }, crear('h2', {}, s.nombre), ...(s.frase ? [crear('p', { className: 'frase' }, s.frase)] : []));
     if (s.id === 'mates') {
       const tipos = TIPOS.filter((t) => suyos.some((p) => p.tipo === t.id));
       bloque.append(crear('div', { className: 'tipos' }, ...tipos.map((t) => crear('a', { href: '#' + t.id },
-        crear('img', { src: `fotos/${t.foto}.jpg`, alt: '', style: t.foco ? `object-position: ${t.foco}` : '' }), crear('span', {}, crear('b', {}, t.nombre), t.frase)))));
+        crear('img', { src: `fotos/${t.foto}.jpg`, alt: '', style: t.foco ? `object-position: ${t.foco}` : '' }), crear('b', {}, t.nombre), crear('span', {}, t.frase)))));
       for (const t of tipos) {
         bloque.append(crear('div', { className: 'tipo', id: t.id }, crear('h3', {}, t.nombre), grilla(suyos.filter((p) => p.tipo === t.id), 'h4')));
       }
@@ -211,7 +213,7 @@ function abrirFicha(id, linea = -1) {
 }
 
 function llenarFicha(p) {
-  $('ficha-foto').replaceChildren(imagen(p, 'foto', true));
+  $('ficha-foto').replaceChildren(imagen(p, 'foto', 'foto'));
   $('ficha-foto').className = p.hay ? '' : 'agotado';
   $('ficha-nombre').textContent = p.nombre;
   $('ficha-detalle').textContent = p.detalle;
@@ -268,7 +270,7 @@ function pintarBusqueda() {
     return crear('li', { className: p.hay ? '' : 'agotado' }, b);
   });
   const dudas = preguntas.map((d) => {
-    const b = crear('button', { type: 'button', className: 'duda' }, d.querySelector('summary').textContent);
+    const b = crear('button', { type: 'button', className: 'duda' }, d.querySelector('h3').textContent);
     b.dataset.pregunta = [...document.querySelectorAll('#preguntas details')].indexOf(d);
     return crear('li', {}, b);
   });
