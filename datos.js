@@ -5,7 +5,7 @@ const CONFIG = {
   planilla: 'https://script.google.com/macros/s/AKfycbwBgUDGeCmJeZ0cb92tEFF_CrW-uvgfQAxbt1hJYd1xEkz__B4vwib0tN5tyQkxqDvW3w/exec',
   whatsapp: '5492613005553',
   // Apps Script que cuenta las visitas. Vacío: no cuenta nada.
-  visitas: '',
+  visitas: 'https://script.google.com/macros/s/AKfycbyKZ2Tsl4FkmN6Q299UCtic6dywrinYDk-e3tuHUbbUVVs9pXaoavQWaZx8XBW7Uj_UWg/exec',
   grabado: 10000,
   // Desde esta cantidad de mates el carrito pide presupuesto en vez de mostrar un total.
   muchos: 10,
