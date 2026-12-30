@@ -3,5 +3,8 @@
 https://laparecitamates.github.io
 
 - Precios y stock salen de la pestaña Stock de la planilla.
-- Fotos, textos y secciones se cambian en `datos.js`; las fotos van en `fotos/`.
+- Fotos, textos y secciones se cambian en `datos.js`; las fotos van en `fotos/`, en JPG de unos 800 px de ancho y menos de 250 KB.
+- Las cuatro fotos de la portada son aparte: `fotos/portada-1.webp` a `portada-4.webp`, de 720 × 576.
 - `grabado/` es aparte del catálogo: `probador.html` arma el grabado en 3D y copia un link; `index.html` es lo que ve el cliente con ese link.
+
+Antes de publicar un cambio: `node pruebas/prueba.js`. Usa una planilla falsa y no suma visitas.

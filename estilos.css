@@ -32,7 +32,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 .portada { background: var(--algarrobo); color: var(--papel); }
 .ronda { display: grid; grid-template-columns: 1fr 1fr; }
-.ronda img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.ronda img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
 .portada .texto { padding: var(--g) var(--margen); }
 .portada h1 { font-size: clamp(44px, 11.6vw, 88px); line-height: 1; }
 .portada .boton { padding-inline: 24px; }
@@ -69,7 +69,7 @@ div.foto { position: relative; overflow: hidden; background: #e0d2b9; }
 .boton.claro { background: var(--miel); color: var(--tostado); }
 .acciones .boton { padding: 8px; font-size: 15px; }
 .agotado .foto { filter: grayscale(1); opacity: .5; }
-.agotado .precio, .agotado h4 { color: var(--suave); }
+.agotado .precio, .agotado h3, .agotado h4 { color: var(--suave); }
 .cartel { position: absolute; left: 8px; top: 8px; padding: 4px 12px; border-radius: 16px; background: var(--tostado); color: var(--crema); font-size: 15px; font-weight: 600; }
 
 .grabado { margin-top: calc(var(--g) * 3); }
@@ -178,7 +178,7 @@ fieldset input:focus-visible + span { outline: 3px solid var(--algarrobo); outli
   .grabado, .banda .bloque { grid-template-columns: 1fr 1fr; gap: calc(var(--g) * 2); }
   .banda { padding: calc(var(--g) * 3) 0; }
   .datos p, .acciones .boton { font-size: 16px; }
-  h4 { font-size: 20px; }
+  h4, .datos h3 { font-size: 20px; }
   .tipos { grid-template-columns: repeat(4, 1fr); }
   #ficha { max-width: 880px; }
   #ficha .hoja { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; padding: 0 32px 0 0; grid-template-rows: 1fr auto; }

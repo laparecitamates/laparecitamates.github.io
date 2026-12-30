@@ -123,18 +123,19 @@ const mensajePregunta = (p, l) => {
 // Con "entera" la foto se ve completa y lo que sobra del recuadro se llena con la misma foto desenfocada.
 function imagen(p, className, entera = p.entera) {
   if (!p.foto) return crear('div', { className: className + ' sin-foto' }, crear('img', { src: 'fotos/isotipo.png', alt: '' }));
-  const foto = (props) => crear('img', { src: `fotos/${p.foto}.jpg`, loading: 'lazy', ...props });
+  const foto = (props) => crear('img', { loading: 'lazy', src: `fotos/${p.foto}.jpg`, ...props });
   return crear('div', { className: entera ? className + ' entera' : className },
     foto({ alt: '', className: 'fondo' }), foto({ alt: p.nombre, style: p.foco ? `object-position: ${p.foco}` : '' }));
 }
 
 const textoSumar = (p) => { const n = enCarrito(p.id); return n ? `En el carrito (${n})` : 'Añadir al carrito'; };
 
-function tarjeta(p) {
-  const ver = crear('button', { className: 'ver', type: 'button', 'aria-label': `Ver ${p.nombre}` }, imagen(p, 'foto'));
+// "titulo": h4 dentro de un tipo de mate, h3 en las demás secciones.
+function tarjeta(p, titulo) {
+  const ver = crear('button', { className: 'ver', type: 'button', 'aria-label': `Ver ${p.nombre}${p.hay ? '' : ', Sin stock'}` }, imagen(p, 'foto'));
   ver.dataset.ver = p.id;
   if (!p.hay) ver.append(crear('span', { className: 'cartel' }, 'Sin stock'));
-  const datos = crear('div', { className: 'datos' }, crear('h4', {}, p.nombre));
+  const datos = crear('div', { className: 'datos' }, crear(titulo, {}, p.nombre));
   if (p.detalle) datos.append(crear('p', {}, p.detalle));
   if (p.grabable && p.hay) datos.append(crear('p', { className: 'grabable' }, 'Se puede grabar'));
   datos.append(crear('b', { className: 'precio' }, p.precio ? pesos(p.precio) : 'Consultanos'));
@@ -142,7 +143,7 @@ function tarjeta(p) {
   const acciones = crear('div', { className: 'acciones' });
   if (p.hay) {
     if (p.precio) {
-      const b = crear('button', { className: 'boton', type: 'button', 'aria-label': `Añadir ${p.nombre} al carrito` }, textoSumar(p));
+      const b = crear('button', { className: 'boton', type: 'button', 'aria-label': `${textoSumar(p)}: ${p.nombre}` }, textoSumar(p));
       b.dataset.sumar = p.id;
       acciones.append(b);
     }
@@ -153,7 +154,7 @@ function tarjeta(p) {
   return crear('article', { className: p.hay ? 'producto' : 'producto agotado' }, ver, datos, acciones);
 }
 
-const grilla = (lista) => crear('div', { className: 'grilla' }, ...lista.map(tarjeta));
+const grilla = (lista, titulo = 'h3') => crear('div', { className: 'grilla' }, ...lista.map((p) => tarjeta(p, titulo)));
 
 function pintar() {
   const usadas = SECCIONES.filter((s) => productos.some((p) => p.seccion === s.id));
@@ -166,7 +167,7 @@ function pintar() {
       bloque.append(crear('div', { className: 'tipos' }, ...tipos.map((t) => crear('a', { href: '#' + t.id },
         crear('img', { src: `fotos/${t.foto}.jpg`, alt: '', style: t.foco ? `object-position: ${t.foco}` : '' }), crear('span', {}, crear('b', {}, t.nombre), t.frase)))));
       for (const t of tipos) {
-        bloque.append(crear('div', { className: 'tipo', id: t.id }, crear('h3', {}, t.nombre), grilla(suyos.filter((p) => p.tipo === t.id))));
+        bloque.append(crear('div', { className: 'tipo', id: t.id }, crear('h3', {}, t.nombre), grilla(suyos.filter((p) => p.tipo === t.id), 'h4')));
       }
     } else bloque.append(grilla(suyos));
     nodos.push(bloque);
@@ -203,6 +204,13 @@ function marcarSeccion() {
 function abrirFicha(id, linea = -1) {
   const p = buscar(id);
   ficha = linea >= 0 ? { ...carrito[linea], linea } : { id, opcion: '', grabado: false, frase: '', cantidad: 1, linea };
+  llenarFicha(p);
+  if (linea < 0) contar('miró', p.nombre);
+  if (!$('ficha').open) abrir($('ficha'));
+  $('ficha-form').scrollTop = 0; $('ficha').scrollTop = 0;
+}
+
+function llenarFicha(p) {
   $('ficha-foto').replaceChildren(imagen(p, 'foto', true));
   $('ficha-foto').className = p.hay ? '' : 'agotado';
   $('ficha-nombre').textContent = p.nombre;
@@ -216,17 +224,14 @@ function abrirFicha(id, linea = -1) {
   }
   $('ficha-grabado').hidden = !p.grabable || !p.hay;
   $('quiere-grabado').checked = ficha.grabado;
-  $('texto-grabado').textContent = `Lo quiero grabado (+${pesos(CONFIG.grabado)})`;
   $('frase').value = ficha.frase;
   $('ficha-form').classList.toggle('no-hay', !p.hay || !p.precio);
   pintarFicha();
-  if (linea < 0) contar('miró', p.nombre);
-  if (!$('ficha').open) abrir($('ficha'));
-  $('ficha-form').scrollTop = 0; $('ficha').scrollTop = 0;
 }
 
 function pintarFicha() {
   const p = buscar(ficha.id);
+  $('texto-grabado').textContent = `Lo quiero grabado (+${pesos(CONFIG.grabado)})`;
   $('ficha-precio').textContent = p.precio ? pesos(p.precio) : 'Consultanos';
   $('que-grabar').hidden = !ficha.grabado;
   $('cantidad').textContent = ficha.cantidad;
@@ -288,7 +293,7 @@ function pintarLinea(l, i, muchos) {
   const li = crear('li', {}, crear('div', { className: 'renglon' }, crear('h3', {}, p.nombre), crear('b', { className: 'precio' }, muchos ? '' : pesos(subtotal(l)))));
   if (elegido) li.append(crear('p', { className: 'elegido' }, elegido));
   const enlaces = crear('div', { className: 'enlaces' });
-  if (tieneOpciones(p)) enlaces.append(boton(p.grabable && !p.opcion && !l.grabado ? 'Grabarlo' : 'Cambiar', 'cambiar', `Cambiar ${p.nombre}`, 'enlace'));
+  if (tieneOpciones(p)) enlaces.append(boton(p.grabable && !p.opcion && !l.grabado ? 'Grabarlo' : 'Cambiar', 'cambiar', `${p.grabable && !p.opcion && !l.grabado ? 'Grabarlo' : 'Cambiar'}: ${p.nombre}`, 'enlace'));
   enlaces.append(boton('Quitar', 'quitar', `Quitar ${p.nombre}`, 'enlace'));
   li.append(crear('div', { className: 'contador' }, enlaces,
     boton('−', 'restar', `Uno menos de ${p.nombre}`, 'redondo'), crear('b', {}, String(l.cantidad)), boton('+', 'agregar', `Uno más de ${p.nombre}`, 'redondo')));
@@ -313,7 +318,11 @@ function pintarCarrito() {
   $('total').textContent = muchos ? 'A presupuestar' : pesos(total());
   $('enviar').textContent = muchos ? 'Pedir presupuesto por WhatsApp' : 'Enviar pedido por WhatsApp';
   if (n) $('enviar').href = wa(mensajeCarrito());
-  for (const b of document.querySelectorAll('[data-sumar]')) b.textContent = textoSumar(buscar(b.dataset.sumar));
+  for (const b of document.querySelectorAll('[data-sumar]')) {
+    const p = buscar(b.dataset.sumar);
+    b.textContent = textoSumar(p);
+    b.setAttribute('aria-label', `${textoSumar(p)}: ${p.nombre}`);
+  }
   guardar('carrito2', carrito);
 }
 
@@ -333,17 +342,28 @@ function limpiarCarrito() {
 }
 
 function usar(filas) {
+  const abierta = $('ficha').open;
+  const antes = abierta && buscar(ficha.id);
+  const editada = abierta && carrito[ficha.linea];
   productos = armar(filas);
   limpiarCarrito();
   pintar();
   pintarCarrito();
-  if ($('ficha').open && !buscar(ficha.id)) $('ficha').close();
+  if (!abierta) return;
+  // Con la ficha abierta pudo cambiar el precio, el stock o el lugar de esa línea en el carrito.
+  ficha.linea = carrito.indexOf(editada);
+  const p = buscar(ficha.id);
+  if (!p) $('ficha').close();
+  else if (p.hay !== antes.hay || p.precio !== antes.precio) llenarFicha(p);
 }
 
 async function actualizar() {
   if (!CONFIG.planilla) return;
+  // Con AbortController y no AbortSignal.timeout, que en los iPhone viejos no existe.
+  const corte = new AbortController();
+  setTimeout(() => corte.abort(), 15000);
   try {
-    const r = await fetch(CONFIG.planilla, { signal: AbortSignal.timeout(15000) });
+    const r = await fetch(CONFIG.planilla, { signal: corte.signal });
     const d = await r.json();
     if (!d.ok || !Array.isArray(d.productos) || !d.productos.length) throw new Error('respuesta');
     if (d.grabado) CONFIG.grabado = d.grabado;
